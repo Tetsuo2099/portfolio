@@ -29,6 +29,10 @@ h1{font-weight:800;font-size:1.9rem;letter-spacing:-.02em;margin-top:22px}
 .social{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .social a{padding:13px 0;border:1px solid var(--hairline);border-radius:12px;color:var(--ink);text-decoration:none;font-size:.8rem;background:var(--surface)}
 footer{margin-top:32px;font-size:.72rem;color:var(--muted);letter-spacing:.06em}
+
+.hint{display:none;margin:-8px 0 20px;padding:14px 16px;border-radius:12px;font-size:.82rem;line-height:1.5;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.hint.on{display:block}
+.hint b{font-weight:600}
 </style>
 </head>
 <body>
@@ -39,7 +43,9 @@ footer{margin-top:32px;font-size:.72rem;color:var(--muted);letter-spacing:.06em}
   <p class="ruolo">Art Director &amp; Brand Designer</p>
   <p class="sotto">Brand identity · Packaging · Web · Eventi</p>
 
-  <a class="btn" href="juri-dabiankov.vcf" download>Aggiungi ai contatti</a>
+  <a class="btn" href="juri-dabiankov.vcf" type="text/vcard" download="juri-dabiankov.vcf">Aggiungi ai contatti</a>
+
+  <p class="hint" id="hint"><b>Su Android:</b> il contatto è stato scaricato. Tocca <b>Apri</b> nella barra in basso, oppure apri il file dalle notifiche o da <b>Download</b>, e scegli <b>Contatti</b> per salvarlo.</p>
 
   <ul class="contatti">
     <li><a href="tel:+393392348611">+39 339 234 8611<span>Chiama</span></a></li>
@@ -54,5 +60,13 @@ footer{margin-top:32px;font-size:.72rem;color:var(--muted);letter-spacing:.06em}
   </div>
   <footer>ROMA · ITALIA</footer>
 </main>
+
+<script>
+(function(){
+  var btn=document.querySelector('.btn'), hint=document.getElementById('hint');
+  if(!/android/i.test(navigator.userAgent)) return;
+  btn.addEventListener('click',function(){ setTimeout(function(){ hint.classList.add('on'); },400); });
+})();
+</script>
 </body>
 </html>
