@@ -24,3 +24,7 @@ projects/logo-identita/loghi-vari/images/Buddy_logotipo.pdf
 *.psd
 *.psb
 *.ai
+
+# Anteprime di prova (mai online)
+_anteprima/
+.playwright-cli/
