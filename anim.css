@@ -424,3 +424,82 @@ h1[data-entrata="piega"] .lettera { opacity: 0; transform-origin: 50% 100%; back
 @media (prefers-reduced-motion: reduce) {
   h1.entrata .lettera { animation: none !important; opacity: 1 !important; }
 }
+
+/* ── TITOLI DELLE PAGINE PROGETTO — un ingresso legato al tema, il ritardo si adatta alla lunghezza (--n) ── */
+h1.entrata { --passo: calc(1.1s / var(--n, 12)); }
+h1.entrata .lettera { --t: calc(.25s + var(--i) * var(--passo)); }
+
+/* ipc italia — galoppo: le lettere arrivano da sinistra a balzi */
+@keyframes jd-galoppo {
+  0% { opacity: 0; transform: translate(-1.4em, 0); }
+  30% { opacity: 1; transform: translate(-.7em, -.18em); }
+  55% { transform: translate(-.25em, 0); }
+  75% { transform: translate(-.06em, -.07em); }
+  100% { opacity: 1; transform: none; }
+}
+h1[data-entrata="galoppo"] .lettera { opacity: 0; animation: jd-galoppo .8s cubic-bezier(.3,.6,.3,1) var(--t) both; }
+
+/* altaroma — passerella: le lettere entrano da destra, sfocate, come in sfilata */
+@keyframes jd-passerella { 0% { opacity: 0; transform: translateX(1.6em); filter: blur(12px); } 100% { opacity: 1; transform: none; filter: blur(0); } }
+h1[data-entrata="passerella"] .lettera { opacity: 0; animation: jd-passerella 1.1s cubic-bezier(.16,1,.3,1) var(--t) both; }
+
+/* siti web — schermo: ogni lettera si disegna dall'alto in basso, come una schermata che si carica */
+@keyframes jd-schermo { 0% { clip-path: inset(0 0 100% 0); } 100% { clip-path: inset(-.2em -.1em -.2em -.1em); } }
+h1[data-entrata="schermo"] .lettera { clip-path: inset(0 0 100% 0); animation: jd-schermo .55s steps(7, end) var(--t) both; }
+
+/* ecimc — battito: le lettere compaiono con due pulsazioni, come un cuore */
+@keyframes jd-battito { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; transform: scale(1.18); } 45% { transform: scale(.96); } 60% { transform: scale(1.1); } 100% { opacity: 1; transform: none; } }
+h1[data-entrata="battito"] .lettera { opacity: 0; animation: jd-battito .9s ease-out var(--t) both; }
+
+/* scrubols — schiuma: le lettere affiorano come bolle, in ordine sparso */
+@keyframes jd-schiuma { 0% { opacity: 0; transform: translateY(.5em) scale(0); } 60% { opacity: 1; transform: translateY(-.06em) scale(1.12); } 100% { opacity: 1; transform: none; } }
+h1[data-entrata="schiuma"] .lettera { opacity: 0; animation: jd-schiuma .7s cubic-bezier(.3,1.4,.5,1) calc(.25s + var(--r) * 1s) both; }
+
+/* fullwall — tassellatura: le lettere si posano come piastrelle a scacchiera */
+@keyframes jd-tassello { 0% { opacity: 0; transform: scale(.55) rotate(-6deg); } 100% { opacity: 1; transform: none; } }
+h1[data-entrata="tassellatura"] .lettera { --pari: 0s; opacity: 0; animation: jd-tassello .6s cubic-bezier(.2,.8,.3,1) calc(.25s + var(--pari) + var(--i) * var(--passo) * .5) both; }
+h1[data-entrata="tassellatura"] .lettera:nth-child(even) { --pari: .45s; }
+
+/* adv campagne — manifesto: le lettere arrivano da lontano verso chi guarda */
+@keyframes jd-manifesto { 0% { opacity: 0; transform: scale(.2); filter: blur(6px); } 70% { opacity: 1; transform: scale(1.06); filter: blur(0); } 100% { opacity: 1; transform: none; } }
+h1[data-entrata="manifesto"] .lettera { opacity: 0; animation: jd-manifesto .7s cubic-bezier(.2,.8,.3,1) var(--t) both; }
+
+/* bloom valley — fioritura: le lettere sbocciano dalla base, ruotando */
+@keyframes jd-fioritura { 0% { opacity: 0; transform: scale(0) rotate(-35deg); } 65% { opacity: 1; transform: scale(1.08) rotate(4deg); } 100% { opacity: 1; transform: none; } }
+h1[data-entrata="fioritura"] .lettera { opacity: 0; transform-origin: 50% 100%; animation: jd-fioritura 1s cubic-bezier(.25,.8,.3,1) var(--t) both; }
+
+/* balance — bilancia: le lettere oscillano come un piatto della bilancia e si fermano in equilibrio */
+@keyframes jd-bilancia { 0% { opacity: 0; transform: rotate(var(--ang)); } 35% { opacity: 1; transform: rotate(calc(var(--ang) * -.5)); } 60% { transform: rotate(calc(var(--ang) * .25)); } 80% { transform: rotate(calc(var(--ang) * -.1)); } 100% { opacity: 1; transform: none; } }
+h1[data-entrata="bilancia"] .lettera { --ang: 18deg; opacity: 0; transform-origin: 50% 100%; animation: jd-bilancia 1.2s ease-out var(--t) both; }
+h1[data-entrata="bilancia"] .lettera:nth-child(even) { --ang: -18deg; }
+
+/* karma punk — glitch: le lettere saltano e sfarfallano prima di fermarsi */
+@keyframes jd-glitch {
+  0% { opacity: 0; transform: translate(.3em, -.1em); }
+  15% { opacity: 1; transform: translate(-.2em, .05em) skewX(-12deg); }
+  30% { opacity: .2; transform: translate(.12em, 0); }
+  45% { opacity: 1; transform: translate(-.06em, -.04em) skewX(8deg); }
+  60% { opacity: .6; transform: translate(.04em, 0); }
+  100% { opacity: 1; transform: none; }
+}
+h1[data-entrata="glitch"] .lettera { opacity: 0; animation: jd-glitch .6s steps(1, end) calc(.25s + var(--r) * .8s) both; }
+
+/* cento architetti — costruzione: ogni lettera si alza dal basso, piano dopo piano */
+@keyframes jd-costruzione { 0% { clip-path: inset(100% -.1em -.2em -.1em); } 100% { clip-path: inset(-.2em -.1em -.2em -.1em); } }
+h1[data-entrata="costruzione"] .lettera { clip-path: inset(100% 0 0 0); animation: jd-costruzione .9s steps(5, end) var(--t) both; }
+
+/* posters — titoli di testa: le lettere si stringono verso il centro e si accendono piano */
+@keyframes jd-titoli { 0% { opacity: 0; transform: translateX(calc((var(--i) - var(--n) / 2) * .35em)); } 100% { opacity: 1; transform: none; } }
+h1[data-entrata="titoli"] .lettera { opacity: 0; animation: jd-titoli 1.8s cubic-bezier(.2,.7,.2,1) .3s both; }
+
+/* safari d'arte — scorrimento: le lettere salgono ruotando, come schede sfogliate nell'app */
+@keyframes jd-scorrimento { 0% { opacity: 0; transform: translateY(.7em) rotate(10deg); } 100% { opacity: 1; transform: none; } }
+h1[data-entrata="scorrimento"] .lettera { opacity: 0; transform-origin: 0 100%; animation: jd-scorrimento .8s cubic-bezier(.16,1,.3,1) var(--t) both; }
+
+/* book & print — inchiostro: le lettere si posano sulla carta, da sfocate a nitide */
+@keyframes jd-inchiostro { 0% { opacity: 0; filter: blur(14px); transform: scale(1.08); } 60% { opacity: .85; } 100% { opacity: 1; filter: blur(0); transform: none; } }
+h1[data-entrata="inchiostro"] .lettera { opacity: 0; animation: jd-inchiostro 1.2s ease-out var(--t) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  h1.entrata .lettera { clip-path: none !important; filter: none !important; transform: none !important; }
+}

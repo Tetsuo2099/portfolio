@@ -404,7 +404,7 @@
       .secondary-item:nth-child(3) { border-bottom: 1px solid var(--hairline); }
     }
   </style>
-  <link rel="stylesheet" href="anim.css?v=12">
+  <link rel="stylesheet" href="anim.css?v=14">
   <!-- Servizi a scroll: finché la sequenza 3D non è pronta, le parole restano nascoste (niente lampo della versione di riserva).
        Senza WebGL, con "riduci movimento" o se dopo 8 s non è partita, il testo normale resta visibile. -->
   <script>(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.createElement('canvas').getContext('webgl2'))return;d.classList.add('servizi-attesa');setTimeout(function(){var s=document.querySelector('.scorri-servizi');if(!s||!s.classList.contains('attivo'))d.classList.remove('servizi-attesa');},8000);}catch(e){}})();</script>

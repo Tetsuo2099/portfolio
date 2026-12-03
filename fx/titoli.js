@@ -3,6 +3,8 @@
 //   <h1 data-entrata="accensione">  eventi    — le lettere si accendono a sfarfallio, in ordine sparso, come le luci di un palco
 //   <h1 data-entrata="timbro">      branding  — le lettere scendono e si imprimono come un marchio, con un piccolo rimbalzo
 //   <h1 data-entrata="piega">       packaging — le lettere si alzano piegandosi come le alette di una scatola
+// Pagine progetto: galoppo, passerella, schermo, battito, schiuma, tassellatura, manifesto, fioritura, bilancia,
+// glitch, costruzione, titoli, scorrimento, inchiostro (vedi anim.css).
 // Va caricato subito dopo l'h1 (script normale, non differito): divide il testo prima del primo disegno, niente lampi.
 // Con "riduci movimento" non fa niente e resta il testo normale.
 (function () {
@@ -12,7 +14,7 @@
 
   titoli.forEach(function (h) {
     var tipo = h.dataset.entrata, i = 0, lettere = [];
-    h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim());
+    h.setAttribute("aria-label", h.textContent.replace(/\u00ad/g, "").replace(/\s+/g, " ").trim());
 
     // divide ogni nodo di testo in parole (che non si spezzano) e lettere, lasciando intatti <br>, <em>, .line
     (function dividi(nodo) {
@@ -21,16 +23,20 @@
         if (n.nodeType !== 3 || !n.textContent.trim()) return;
         var frammento = document.createDocumentFragment();
         n.textContent.trim().split(/\s+/).forEach(function (parola, k, tutte) {
-          var p = document.createElement("span");
-          p.className = "parola"; p.setAttribute("aria-hidden", "true");
-          Array.from(parola).forEach(function (ch) {
-            var l = document.createElement("span");
-            l.className = "lettera"; l.textContent = ch;
-            l.style.setProperty("--i", i++);
-            l.style.setProperty("--r", Math.random().toFixed(3)); // per l'ordine sparso dell'accensione
-            p.appendChild(l); lettere.push(l);
+          // il trattino morbido (&shy;) resta un punto di a capo: la parola si divide lì in due blocchi
+          parola.split("\u00ad").forEach(function (pezzo, j, pezzi) {
+            var p = document.createElement("span");
+            p.className = "parola"; p.setAttribute("aria-hidden", "true");
+            Array.from(pezzo).forEach(function (ch) {
+              var l = document.createElement("span");
+              l.className = "lettera"; l.textContent = ch;
+              l.style.setProperty("--i", i++);
+              l.style.setProperty("--r", Math.random().toFixed(3)); // per gli ordini sparsi
+              p.appendChild(l); lettere.push(l);
+            });
+            frammento.appendChild(p);
+            if (j < pezzi.length - 1) frammento.appendChild(document.createTextNode("\u00ad"));
           });
-          frammento.appendChild(p);
           if (k < tutte.length - 1) frammento.appendChild(document.createTextNode(" "));
         });
         n.replaceWith(frammento);
