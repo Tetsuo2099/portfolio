@@ -377,3 +377,50 @@ body.nav-open .nav-mobile {
 .cta-polvere { color: inherit; text-decoration: none; outline: none; }
 .cta-polvere:focus-visible { outline: 1px solid #c4b49c; outline-offset: .08em; }
 .fx-polvere { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 150; pointer-events: none; }
+
+/* ── TITOLI DELLE INTESTAZIONI (fx/titoli.js) — un ingresso per pagina, fatto con le lettere ── */
+h1.entrata .line { overflow: visible; }
+h1.entrata .line > span { animation: none; transform: none; }
+h1.entrata .parola { display: inline-block; white-space: nowrap; }
+h1.entrata .lettera { display: inline-block; }
+
+/* home — decodifica: caratteri casuali che si fermano sulla lettera vera */
+h1[data-entrata="decodifica"] .lettera { text-align: center; }
+h1[data-entrata="decodifica"] .lettera.in-codice { opacity: 0; }
+h1[data-entrata="decodifica"] .lettera.in-codice.gira { opacity: .55; color: var(--accent, #c4b49c); }
+
+/* eventi — accensione: sfarfallio come le luci di un palco, in ordine sparso */
+@keyframes jd-accendi {
+  0%   { opacity: 0; }
+  10%  { opacity: .85; text-shadow: 0 0 24px rgba(255,255,255,.55); }
+  16%  { opacity: .08; }
+  26%  { opacity: 1; text-shadow: 0 0 34px rgba(255,255,255,.7); }
+  32%  { opacity: .3; }
+  44%  { opacity: 1; text-shadow: 0 0 18px rgba(255,255,255,.35); }
+  100% { opacity: 1; text-shadow: 0 0 0 rgba(255,255,255,0); }
+}
+h1[data-entrata="accensione"] .lettera { opacity: 0; animation: jd-accendi 1.3s linear calc(.25s + var(--r) * .9s) both; }
+
+/* branding — timbro: la lettera scende e si imprime, con un piccolo rimbalzo */
+@keyframes jd-timbro {
+  0%   { opacity: 0; transform: scale(2.1); filter: blur(10px); }
+  55%  { opacity: 1; transform: scale(.94); filter: blur(0); }
+  75%  { transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+h1[data-entrata="timbro"] .lettera { opacity: 0; transform-origin: 50% 70%; animation: jd-timbro .75s cubic-bezier(.2,.7,.3,1) calc(.3s + var(--i) * 95ms) both; }
+
+/* packaging — piega: la lettera si alza come l'aletta di una scatola che si chiude */
+@keyframes jd-piega {
+  0%   { opacity: 0; transform: rotateX(-100deg); }
+  45%  { opacity: 1; }
+  78%  { transform: rotateX(14deg); }
+  100% { opacity: 1; transform: rotateX(0); }
+}
+h1[data-entrata="piega"] { perspective: 900px; }
+h1[data-entrata="piega"] .parola { transform-style: preserve-3d; }
+h1[data-entrata="piega"] .lettera { opacity: 0; transform-origin: 50% 100%; backface-visibility: hidden; animation: jd-piega 1s cubic-bezier(.3,.7,.25,1) calc(.3s + var(--i) * 80ms) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  h1.entrata .lettera { animation: none !important; opacity: 1 !important; }
+}

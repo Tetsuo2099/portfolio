@@ -15,7 +15,7 @@ const sez = document.querySelector(".scorri-servizi");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const webgl = (() => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } })();
 
-if (sez && !reduce && webgl) avvia().catch((e) => { sez.classList.remove("attivo"); console.warn("servizi a scroll non disponibili:", e); });
+if (sez && !reduce && webgl) avvia().catch((e) => { sez.classList.remove("attivo"); document.documentElement.classList.remove("servizi-attesa"); console.warn("servizi a scroll non disponibili:", e); });
 
 // ogni lettera in una maschera: <span class="l"><span style="--i:k">E</span></span>; il titolo intero resta in aria-label
 function spezza(h) {

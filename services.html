@@ -405,6 +405,10 @@
     }
   </style>
   <link rel="stylesheet" href="anim.css?v=12">
+  <!-- Servizi a scroll: finché la sequenza 3D non è pronta, le parole restano nascoste (niente lampo della versione di riserva).
+       Senza WebGL, con "riduci movimento" o se dopo 8 s non è partita, il testo normale resta visibile. -->
+  <script>(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.createElement('canvas').getContext('webgl2'))return;d.classList.add('servizi-attesa');setTimeout(function(){var s=document.querySelector('.scorri-servizi');if(!s||!s.classList.contains('attivo'))d.classList.remove('servizi-attesa');},8000);}catch(e){}})();</script>
+  <style>.servizi-attesa .scorri-servizi:not(.attivo) .tappe, .servizi-attesa .scorri-servizi:not(.attivo) .scorri-segni { visibility: hidden; }</style>
 </head>
 <body>
 
@@ -678,6 +682,6 @@
   </script>
   <script src="anim.js?v=11" defer></script>
   <script type="module" src="fx/parole.js?v=2"></script>
-  <script type="module" src="fx/servizi-scroll.js?v=18"></script>
+  <script type="module" src="fx/servizi-scroll.js?v=19"></script>
 </body>
 </html>
