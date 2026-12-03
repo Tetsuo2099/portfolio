@@ -20,6 +20,7 @@ function creaPalco(touch) {
   document.body.append(canvas);
   renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.5 : 2));
   renderer.autoClear = false;
+  renderer.setClearColor(0x000000, 0);   // il canvas sta sopra la pagina: va pulito trasparente, mai nero
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 60);
   camera.position.set(0, 0, 6.5);
   const tanMezzo = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));

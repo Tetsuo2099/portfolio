@@ -57,7 +57,7 @@ async function avvia() {
   // una forma per tappa; gira = forma piena che può ruotare tutta, le piatte (il marchio) dondolano soltanto
   const sc = sciame(renderer, {
     touch, colore: "#f1ece2", accento: "#c4b49c",          // bianco caldo; solo i punti in corsa prendono l'oro
-    scintille: 0.05, durata: 2,
+    scintille: 0.05, durata: 1.3, molla: 10,   // le forme si compongono in fretta
   });
   scena.add(sc.oggetto);
   // [nome, punti, gira, colore]: oro → ciano → rosso → verde. I punti sono additivi: dove si sovrappongono la luce
