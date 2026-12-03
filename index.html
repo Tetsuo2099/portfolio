@@ -609,8 +609,8 @@
 
         <a class="featured-item" href="works/packstyle.html">
           <div class="featured-img">
-            <img src="projects/packstyle/header/44.png" alt="Packstyle" loading="lazy">
-            <div class="img-over"><img src="projects/packstyle/images/16.png" alt="" loading="lazy"></div>
+            <img src="projects/packstyle/header/44.webp" alt="Packstyle" loading="lazy">
+            <div class="img-over"><img src="projects/packstyle/images/16.webp" alt="" loading="lazy"></div>
           </div>
           <div class="featured-info">
             <span class="featured-category">Packaging · Identity</span>
@@ -633,8 +633,8 @@
 
         <a class="featured-item" href="works/altaroma.html">
           <div class="featured-img">
-            <img src="projects/eventi/altaroma/images/01.png" alt="Altaroma" loading="lazy">
-            <div class="img-over"><img src="projects/eventi/altaroma/images/02.png" alt="" loading="lazy"></div>
+            <img src="projects/eventi/altaroma/images/01.webp" alt="Altaroma" loading="lazy">
+            <div class="img-over"><img src="projects/eventi/altaroma/images/02.webp" alt="" loading="lazy"></div>
           </div>
           <div class="featured-info">
             <span class="featured-category">Eventi · Fashion</span>
@@ -743,7 +743,11 @@
       var activeLyr = lA, activeVid = vA;
       var standbyLyr = lB, standbyVid = vB;
 
+      // il primo fotogramma di ogni clip come poster: su una connessione lenta si vede subito un'immagine, mai il nero
+      function poster(src) { return src.replace('hero-videos/', 'hero-videos/poster/').replace('.mp4', '.jpg'); }
+
       function startActive() {
+        activeVid.poster = poster(srcs[idx]);
         activeVid.src = srcs[idx];
         activeVid.load();
         activeVid.play().catch(function () {});
@@ -754,6 +758,7 @@
 
       function preloadStandby() {
         var nextIdx = (idx + 1) % srcs.length;
+        standbyVid.poster = poster(srcs[nextIdx]);
         standbyVid.src = srcs[nextIdx];
         standbyVid.load();
       }
