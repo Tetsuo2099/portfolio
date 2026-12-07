@@ -359,6 +359,23 @@
     mail: '<rect x="3" y="5" width="18" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.5"/>'
   };
 
+  /* la pagina di provenienza entra nel testo WhatsApp: «dal sito (pagina Vera)» */
+  function nomePagina() {
+    if (/^\/(index\.html)?$/.test(location.pathname)) return 'Home';
+    return (document.title.split(/\s[—|]\s/)[0] || '').trim() || location.pathname;
+  }
+  function conFonte(h) {
+    var i = h.indexOf('text=');
+    if (i < 0) return h + (h.indexOf('?') < 0 ? '?' : '&') + 'text=' + encodeURIComponent('Ciao Juri, ti scrivo dal sito (pagina ' + nomePagina() + '): ');
+    var testo;
+    try { testo = decodeURIComponent(h.slice(i + 5).replace(/\+/g, ' ')); } catch (err) { return h; }
+    if (testo.indexOf('(pagina ') > -1) return h;
+    testo = testo.indexOf('dal sito') > -1
+      ? testo.replace('dal sito', 'dal sito (pagina ' + nomePagina() + ')')
+      : '[pagina ' + nomePagina() + '] ' + testo;
+    return h.slice(0, i + 5) + encodeURIComponent(testo);
+  }
+
   function initContatti() {
     /* tracciamento: ogni clic su WhatsApp, telefono o mail diventa un evento (GA4 quando sarà installato) */
     document.addEventListener('click', function (e) {
@@ -367,6 +384,7 @@
       var h = a.getAttribute('href') || '';
       var metodo = h.indexOf('wa.me') > -1 ? 'whatsapp' : h.indexOf('tel:') === 0 ? 'telefono' : h.indexOf('mailto:') === 0 ? 'email' : '';
       if (!metodo) return;
+      if (metodo === 'whatsapp') a.setAttribute('href', conFonte(h));
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'contatto', { metodo: metodo, pagina: location.pathname });
       }
@@ -401,9 +419,9 @@
         '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONE[k] + '</svg>' + extra + '</a>';
     }
     dock.innerHTML =
-      voce('wa', 'wa', 'Scrivimi su WhatsApp', '<span>WhatsApp</span>', true) +
-      voce('tel', 'tel', 'Chiamami', '<span class="lbl-x">Chiama</span>') +
-      voce('mail', 'mail', 'Scrivimi una mail', '<span class="lbl-x">Mail</span>');
+      voce('wa', 'wa', 'Scrivici su WhatsApp', '<span>WhatsApp</span>', true) +
+      voce('tel', 'tel', 'Chiamaci', '<span class="lbl-x">Chiama</span>') +
+      voce('mail', 'mail', 'Scrivici una mail', '<span class="lbl-x">Mail</span>');
     document.body.appendChild(dock);
 
     /* compare dopo il primo schermo; sparisce quando sono già visibili altri contatti (CTA, footer) */
