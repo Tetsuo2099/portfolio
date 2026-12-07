@@ -349,8 +349,8 @@
 
   /* ── CONTATTI: dock fisso + tracciamento clic (WhatsApp / telefono / mail) ── */
   var CONTATTI = {
-    wa:   'https://wa.me/393392348611?text=' + encodeURIComponent('Ciao Juri, ti scrivo dal sito per un progetto: '),
-    tel:  'tel:+393392348611',
+    wa:   'https://wa.me/390694533770?text=' + encodeURIComponent('Ciao Juri, ti scrivo dal sito per un progetto: '),
+    tel:  'tel:+390694533770',
     mail: 'mailto:info@juridabiankov.com?subject=' + encodeURIComponent('Nuovo progetto')
   };
   var ICONE = {
