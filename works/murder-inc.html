@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Murder Inc. — Pitch e Poster della Webserie | Juri Dabiankov Studio</title>
+  <meta name="description" content="Logotipo, poster e package di presentazione per Murder Inc., webserie crime in sviluppo: logline, sinossi, personaggi e casting in 16 tavole.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Murder Inc. — Pitch e Poster della Webserie | Juri Dabiankov Studio">
+  <meta property="og:description" content="Logotipo, poster e package di presentazione per Murder Inc., webserie crime in sviluppo: logline, sinossi, personaggi e casting in 16 tavole.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://juridabiankov.com/projects/cinema/murder-inc/og-murder-inc.jpg">
+  <link rel="canonical" href="https://juridabiankov.com/works/murder-inc.html">
+  <meta property="og:url" content="https://juridabiankov.com/works/murder-inc.html">
+  <meta property="og:site_name" content="Juri Dabiankov Studio">
+  <meta property="og:locale" content="it_IT">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="../fonts/arca-majora-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{--canvas:#111111;--surface:#1b1b1b;--hairline:#2a2a2a;--ink:#fff;--muted:#78786e;--accent:#c4b49c;--sidebar:300px;}
+    body{background:var(--canvas);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+    img{display:block;width:100%;height:auto;}
+    header{position:fixed;inset:0 0 auto;z-index:200;height:64px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(17,17,17,.88);backdrop-filter:blur(16px);}
+    .logo-link img{height:32px;filter:invert(1);}
+    nav{display:flex;align-items:center;gap:32px;}
+    nav a{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.38);transition:color .2s;}
+    nav a:hover{color:var(--ink);}
+    .back{color:rgba(255,255,255,.5)!important;display:flex;align-items:center;gap:7px;}
+    .back::before{content:'←';font-size:12px;}
+    .hero{height:100vh;position:relative;overflow:hidden;background:var(--pellicola);}
+    .hero>img,.hero>video{width:100%;height:100%;object-fit:cover;}
+    .hero-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,11,11,1) 0%,rgba(11,11,11,.5) 42%,transparent 70%);}
+    .hero-text{position:absolute;inset:auto 48px 64px;}
+    .hero-eyebrow{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--crema);opacity:.7;margin-bottom:22px;}
+    .hero-h{font-family:var(--display);font-weight:700;font-size:clamp(44px,8vw,128px);line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--crema);}
+    .hero-h em{font-style:normal;color:var(--accent);display:block;font-size:max(13px,.24em);letter-spacing:.3em;margin-top:1.4em;line-height:1.5;}
+    .parete-hero{display:grid;grid-template-columns:repeat(4,1fr);height:100%;gap:1px;background:#000;}
+    .parete-hero img{height:100%;object-fit:cover;}
+    .hero-titolo{height:100%;display:grid;place-items:center;background:#000;}
+    .hero-titolo video{width:100%;height:100%;object-fit:cover;}
+    .magazine{display:grid;grid-template-columns:var(--sidebar) 1fr;border-top:1px solid var(--hairline);}
+    .sidebar{position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;scrollbar-width:none;padding:48px 36px 48px 48px;border-right:1px solid var(--hairline);display:flex;flex-direction:column;}
+    .sidebar::-webkit-scrollbar{display:none;}
+    .sb-tag{font-size:8px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+    .sb-title{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.14em;text-transform:uppercase;line-height:1.15;color:var(--crema);}
+    .sb-title em{font-style:normal;color:var(--accent);}
+    .sb-rule{height:1px;background:var(--hairline);margin:24px 0;}
+    .sb-meta{display:flex;flex-direction:column;gap:14px;}
+    .sb-meta .k{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+    .sb-meta .v{font-size:12px;font-weight:500;line-height:1.6;}
+    .sb-brief{margin-top:20px;font-size:12px;font-weight:300;line-height:1.85;color:rgba(255,255,255,.5);}
+    .sb-brief em{font-style:normal;color:rgba(255,255,255,.8);}
+    .sb-nav{margin-top:auto;padding-top:20px;}
+    .sb-nav-lbl{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+    .sb-nav a{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--hairline);text-decoration:none;color:rgba(255,255,255,.28);transition:color .25s;}
+    .sb-nav a:hover{color:rgba(255,255,255,.65);}
+    .sb-nav a.active{color:var(--ink);}
+    .dot{width:5px;height:5px;border-radius:50%;border:1px solid currentColor;flex-shrink:0;transition:background .25s;}
+    .sb-nav a.active .dot{background:var(--accent);border-color:var(--accent);}
+    .nl{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+    .scroll-col{min-height:100vh;}
+    .ch+.ch{border-top:1px solid var(--hairline);}
+    .ch-hd{padding:24px 48px;display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--hairline);}
+    .ch-n{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);flex-shrink:0;}
+    .ch-r{flex:1;height:1px;background:var(--hairline);}
+    .ch-t{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.4);flex-shrink:0;}
+    .ch-nota{padding:56px 48px;max-width:760px;font-size:15px;line-height:1.8;color:rgba(255,255,255,.62);border-bottom:1px solid var(--hairline);}
+    .ch-nota strong{color:var(--ink);font-weight:500;}
+    .if img{display:block;width:100%;height:auto;}
+    .if video{display:block;width:100%;height:auto;background:#000;}
+    .ig{height:1px;background:var(--hairline);}
+    .id{display:grid;grid-template-columns:1fr 1fr;gap:1px;}
+    .it{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;}
+    .iq{display:grid;grid-template-columns:1fr 1fr;gap:1px;}
+    .next{display:flex;align-items:center;justify-content:space-between;padding:80px 48px;text-decoration:none;color:var(--ink);background:var(--surface);border-top:1px solid var(--hairline);transition:background .3s;}
+    .next:hover{background:var(--hairline);}
+    .next-lbl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:14px;}
+    .next-t{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.6vw,54px);letter-spacing:.12em;text-transform:uppercase;line-height:1.05;color:var(--crema);}
+    .arr{font-size:28px;color:var(--muted);transition:transform .3s,color .3s;}
+    .next:hover .arr{transform:translateX(10px);color:var(--accent);}
+    footer{padding:32px 48px;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;}
+    footer a{font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);margin-right:24px;}
+    footer a:hover{color:var(--ink);}
+    .fc{font-size:9px;color:var(--muted);}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+    @media(max-width:700px){.magazine{grid-template-columns:1fr;}.sidebar{position:relative;top:0;height:auto;padding:36px 24px;border-right:none;border-bottom:1px solid var(--hairline);}.sb-nav{margin-top:32px;}.hero-text,.next,footer{padding-left:24px;padding-right:24px;}.ch-hd{padding:20px 24px;}.ch-nota{padding:40px 24px;}.id{grid-template-columns:1fr;}.it,.iq{grid-template-columns:1fr 1fr;}header{padding:0 24px;}.hero-text{left:0;right:0;}.parete-hero{grid-template-columns:1fr 1fr;}.parete-hero img:nth-child(n+3){display:none;}.hero-titolo video{object-fit:contain;}}
+  </style>
+  <link rel="stylesheet" href="../anim.css?v=14">
+  <link rel="stylesheet" href="../cinema.css?v=3">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      "@id": "https://juridabiankov.com/works/murder-inc.html#lavoro",
+      "name": "Murder Inc.",
+      "description": "Logotipo, poster e package di presentazione per Murder Inc., webserie crime in sviluppo: logline, sinossi, personaggi e casting in 16 tavole.",
+      "url": "https://juridabiankov.com/works/murder-inc.html",
+      "image": "https://juridabiankov.com/projects/cinema/murder-inc/og-murder-inc.jpg",
+      "inLanguage": "it",
+      "creator": {
+        "@type": "Person",
+        "@id": "https://juridabiankov.com/#juri",
+        "name": "Juri Dabiankov"
+      },
+      "dateCreated": "2020"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://juridabiankov.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cinema",
+          "item": "https://juridabiankov.com/cinema.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Murder Inc.",
+          "item": "https://juridabiankov.com/works/murder-inc.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <a class="logo-link" href="../index.html"><img src="../images/logo.svg" alt="Juri Dabiankov Studio"></a>
+    <nav><a class="back" href="../cinema.html">Cinema</a><a href="../works.html">Works</a><a href="../services.html">Servizi</a><a href="../about.html">Studio</a><a href="../contact.html">Contatti</a></nav>
+  </header>
+
+  <section class="hero">
+    <img src="../projects/cinema/murder-inc/tavola-01.webp" alt="Copertina del package di Murder Inc., skyline notturno con il logotipo rosso">
+    <div class="hero-grad"></div>
+    <div class="hero-text">
+      <p class="hero-eyebrow">Pitch · Webserie crime · 2020</p>
+      <h1 class="hero-h titolo-fuoco">Murder Inc. <em>Ogni epoca ha bisogno dei propri Robin Hood</em></h1>
+    </div>
+  </section>
+  <script src="../fx/cinema-titolo.js?v=3"></script>
+
+  <div class="magazine">
+    <aside class="sidebar">
+      <span class="sb-tag">Cinema · Pitch</span>
+      <h2 class="sb-title">MURDER<br><em>INC.</em></h2>
+      <div class="sb-rule"></div>
+      <div class="sb-meta"><div><div class="k">Formato</div><div class="v">Webserie crime, in sviluppo</div></div><div><div class="k">Anno</div><div class="v">2020</div></div><div><div class="k">Opera</div><div class="v">Logotipo · Poster · Package di presentazione</div></div><div><div class="k">Package</div><div class="v">16 tavole</div></div></div>
+      <p class="sb-brief">Una webserie crime ancora da girare. Per convincere un produttore servono un mondo e delle facce: abbiamo costruito il marchio, i poster e un package che racconta <em>logline, sinossi, personaggi e casting</em> come se il film esistesse già.</p>
+      <div class="sb-nav">
+        <div class="sb-nav-lbl">Capitoli</div>
+        <a class="active" href="#ch01"><div class="dot"></div><span class="nl">Logotipo</span></a><a href="#ch02"><div class="dot"></div><span class="nl">Poster</span></a><a href="#ch03"><div class="dot"></div><span class="nl">Package</span></a>
+      </div>
+    </aside>
+    <div class="scroll-col">
+      <div id="ch01" class="ch">
+        <div class="ch-hd"><span class="ch-n">01</span><div class="ch-r"></div><span class="ch-t">Logotipo</span></div>
+        <div class="it" data-anim="img"><img src="../projects/posters/images/murder_logo_01.jpg" alt="Logo Murder Inc. The Webseries, versione verde" loading="lazy"><img src="../projects/posters/images/murder_logo_02.jpg" alt="Logo Murder Inc. The Webseries, versione rossa" loading="lazy"><img src="../projects/posters/images/murder_logo_03.jpg" alt="Logo Murder Inc. The Webseries, versione blu" loading="lazy"></div>
+        <div class="ig"></div>
+        <div class="if" data-anim="img"><img src="../projects/posters/images/Murder_INC_07.png" alt="Marchio Murder Inc., varianti in nero e rosso" loading="lazy"></div>
+        <div class="ig"></div>
+        <div class="if" data-anim="img"><img src="../projects/posters/images/Murder_INC_05.jpg" alt="Marchio Murder Inc. su fondo rosso scuro" loading="lazy"></div>
+      </div>
+      <div id="ch02" class="ch">
+        <div class="ch-hd"><span class="ch-n">02</span><div class="ch-r"></div><span class="ch-t">Poster</span></div>
+        <div class="id" data-anim="img"><img src="../projects/posters/images/Murder_INC_03.jpg" alt="Poster Murder Inc., skyline notturno con taglio rosso" loading="lazy"><img src="../projects/posters/images/Murder_city_linea.jpg" alt="Poster Murder Inc., città con la linea rossa" loading="lazy"></div>
+        <div class="ig"></div>
+        <div class="if" data-anim="img"><img src="../projects/posters/images/Murder_INC_04.jpg" alt="Poster orizzontale di Murder Inc. con il cast della webserie" loading="lazy"></div>
+      </div>
+      <div id="ch03" class="ch">
+        <div class="ch-hd"><span class="ch-n">03</span><div class="ch-r"></div><span class="ch-t">Package</span></div>
+        <p class="ch-nota" data-anim>Il documento che va sul tavolo del produttore: <strong>logline, sinossi, soggetto, personaggi con proposte di casting, moodboard</strong>. Silhouette nere, una sola macchia di rosso, la città sempre nella nebbia.</p>
+        <div class="ig"></div>
+        <div class="if" data-anim="img"><img src="../projects/cinema/murder-inc/tavola-02.webp" alt="Tavola Murder Inc.: logline, città nella nebbia" loading="lazy"></div>
+        <div class="ig"></div>
+        <div class="id" data-anim="img"><img src="../projects/cinema/murder-inc/tavola-03.webp" alt="Tavola 3 del package di Murder Inc." loading="lazy"><img src="../projects/cinema/murder-inc/tavola-04.webp" alt="Tavola 4 del package di Murder Inc." loading="lazy"></div>
+        <div class="ig"></div>
+        <div class="id" data-anim="img"><img src="../projects/cinema/murder-inc/tavola-05.webp" alt="Tavola 5 del package di Murder Inc." loading="lazy"><img src="../projects/cinema/murder-inc/tavola-06.webp" alt="Tavola 6 del package di Murder Inc." loading="lazy"></div>
+        <div class="ig"></div>
+        <div class="id" data-anim="img"><img src="../projects/cinema/murder-inc/tavola-07.webp" alt="Tavola 7 del package di Murder Inc." loading="lazy"><img src="../projects/cinema/murder-inc/tavola-08.webp" alt="Tavola 8 del package di Murder Inc." loading="lazy"></div>
+        <div class="ig"></div>
+        <div class="id" data-anim="img"><img src="../projects/cinema/murder-inc/tavola-09.webp" alt="Tavola 9 del package di Murder Inc." loading="lazy"><img src="../projects/cinema/murder-inc/tavola-10.webp" alt="Tavola 10 del package di Murder Inc." loading="lazy"></div>
+        <div class="ig"></div>
+        <div class="id" data-anim="img"><img src="../projects/cinema/murder-inc/tavola-11.webp" alt="Tavola 11 del package di Murder Inc." loading="lazy"><img src="../projects/cinema/murder-inc/tavola-12.webp" alt="Tavola 12 del package di Murder Inc." loading="lazy"></div>
+        <div class="ig"></div>
+        <div class="id" data-anim="img"><img src="../projects/cinema/murder-inc/tavola-13.webp" alt="Tavola 13 del package di Murder Inc." loading="lazy"><img src="../projects/cinema/murder-inc/tavola-14.webp" alt="Tavola 14 del package di Murder Inc." loading="lazy"></div>
+        <div class="ig"></div>
+        <div class="id" data-anim="img"><img src="../projects/cinema/murder-inc/tavola-15.webp" alt="Tavola 15 del package di Murder Inc." loading="lazy"><img src="../projects/cinema/murder-inc/tavola-16.webp" alt="Tavola 16 del package di Murder Inc." loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="contatto-sala">
+    <p class="detail-label" style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:24px;">Sviluppo</p>
+    <h2 class="titolo-display" data-anim>Hai un progetto<br><em>da presentare?</em></h2>
+    <p data-anim data-delay="1">Key art, logotipo, titoli di testa e di coda, pitch deck. Raccontami il progetto: ti rispondo entro un giorno.</p>
+    <div class="bottoni" data-anim data-delay="2">
+      <a class="btn pieno" href="https://wa.me/393392348611?text=Ciao%20Juri%2C%20ti%20scrivo%20dal%20sito%20per%20un%20progetto%20cinema%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>Scrivimi su WhatsApp</a>
+      <a class="btn" href="mailto:info@juridabiankov.com?subject=Progetto%20cinema">info@juridabiankov.com</a>
+    </div>
+  </section>
+
+  <a class="next" href="massimo-ferrero.html"><div><span class="next-lbl">Sala successiva</span><div class="next-t">Un Gioco da Grandi</div></div><span class="arr">→</span></a>
+  <footer><div><a href="https://www.behance.net/juridabiankov" target="_blank" rel="noopener">Behance</a><a href="https://www.instagram.com/juridabiankov" target="_blank" rel="noopener">Instagram</a></div><span class="fc">© 2026 Juri Dabiankov Studio</span></footer>
+  <script>
+    const ids=["ch01", "ch02", "ch03"],ls={};
+    ids.forEach(id=>ls[id]=document.querySelector(`a[href="#${id}"]`));
+    const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){ids.forEach(i=>ls[i]?.classList.remove('active'));ls[x.target.id]?.classList.add('active');}}),{rootMargin:'-30% 0px -60% 0px'});
+    ids.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
+  </script>
+  <script src="../anim.js?v=11" defer></script>
+</body>
+</html>
