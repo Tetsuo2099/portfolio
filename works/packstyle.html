@@ -317,13 +317,13 @@
   </div>
 
   <a class="next" href="logotypes.html"><div><span class="next-lbl">Progetto successivo</span><div class="next-t">LOGO<br><em>TYPES</em></div></div><span class="arr">→</span></a>
-  <footer><div><a href="https://www.behance.net/juridabiankov" target="_blank" rel="noopener">Behance</a><a href="https://www.instagram.com/jdstudio.roma" target="_blank" rel="noopener">Instagram</a></div><span class="fc">© 2026 Juri Dabiankov Studio</span></footer>
+  <footer><div><a href="https://www.behance.net/juridabiankov" target="_blank" rel="noopener">Behance</a><a href="https://www.instagram.com/juridabiankov" target="_blank" rel="noopener">Instagram</a></div><span class="fc">© 2026 Juri Dabiankov Studio</span></footer>
   <script>
     const ids=['ch01','ch02','ch03','ch04','ch05'],ls={};
     ids.forEach(id=>ls[id]=document.querySelector(`a[href="#${id}"]`));
     const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){ids.forEach(i=>ls[i]?.classList.remove('active'));ls[x.target.id]?.classList.add('active');}}),{rootMargin:'-30% 0px -60% 0px'});
     ids.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
   </script>
-  <script src="../anim.js?v=16" defer></script>
+  <script src="../anim.js?v=15" defer></script>
 </body>
 </html>

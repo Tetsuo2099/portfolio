@@ -120,7 +120,7 @@
     /* social footer */
     var footer = document.createElement('div');
     footer.style.cssText = 'position:absolute;bottom:40px;left:36px;right:36px;display:flex;gap:24px;';
-    [['Instagram','https://www.instagram.com/jdstudio.roma'],
+    [['Instagram','https://www.instagram.com/juridabiankov'],
      ['Behance','https://www.behance.net/juridabiankov'],
      ['LinkedIn','https://www.linkedin.com/in/juridabiankov']].forEach(function(item) {
       var a = document.createElement('a');
