@@ -104,6 +104,19 @@
       overlay.appendChild(a);
     });
 
+    /* contatti diretti nel menu */
+    var cont = document.createElement('div');
+    cont.style.cssText = 'display:flex;gap:8px;margin-top:36px;';
+    [['WhatsApp', CONTATTI.wa, true], ['Chiama', CONTATTI.tel], ['Mail', CONTATTI.mail]].forEach(function (c, i) {
+      var a = document.createElement('a');
+      a.href = c[1]; a.textContent = c[0];
+      if (c[2]) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.style.cssText = 'flex:1;text-align:center;padding:14px 6px;border-radius:999px;font-family:Inter,-apple-system,Helvetica,sans-serif;font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;' +
+        (i === 0 ? 'background:#c4b49c;color:#111;' : 'border:1px solid #2a2a2a;color:rgba(255,255,255,0.75);');
+      cont.appendChild(a);
+    });
+    overlay.appendChild(cont);
+
     /* social footer */
     var footer = document.createElement('div');
     footer.style.cssText = 'position:absolute;bottom:40px;left:36px;right:36px;display:flex;gap:24px;';
@@ -334,6 +347,177 @@
     });
   }
 
+  /* ── CONTATTI: dock fisso + tracciamento clic (WhatsApp / telefono / mail) ── */
+  var CONTATTI = {
+    wa:   'https://wa.me/393392348611?text=' + encodeURIComponent('Ciao Juri, ti scrivo dal sito per un progetto: '),
+    tel:  'tel:+393392348611',
+    mail: 'mailto:info@juridabiankov.com?subject=' + encodeURIComponent('Nuovo progetto')
+  };
+  var ICONE = {
+    wa: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z" fill="currentColor"/>',
+    tel: '<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+  };
+
+  function initContatti() {
+    /* tracciamento: ogni clic su WhatsApp, telefono o mail diventa un evento (GA4 quando sarà installato) */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      var metodo = h.indexOf('wa.me') > -1 ? 'whatsapp' : h.indexOf('tel:') === 0 ? 'telefono' : h.indexOf('mailto:') === 0 ? 'email' : '';
+      if (!metodo) return;
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'contatto', { metodo: metodo, pagina: location.pathname });
+      }
+    }, true);
+
+    /* niente dock su intro, biglietto da visita e pagina contatti */
+    var p = location.pathname;
+    if (/intro\.html|\/card\/|contact\.html/.test(p) || document.body.hasAttribute('data-no-dock')) return;
+
+    var st = document.createElement('style');
+    st.textContent =
+      '.jd-dock{position:fixed;right:24px;bottom:24px;z-index:500;display:flex;align-items:center;gap:2px;padding:6px;' +
+      'background:rgba(17,17,17,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #2a2a2a;border-radius:999px;' +
+      'opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1);}' +
+      '.jd-dock.on{opacity:1;transform:none;pointer-events:auto;}' +
+      '.jd-dock a{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:999px;color:rgba(255,255,255,.62);text-decoration:none;' +
+      'font:500 10px/1 Inter,-apple-system,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:color .2s,background .2s;}' +
+      '.jd-dock a:hover,.jd-dock a:focus-visible{color:#111;background:#c4b49c;outline:none;}' +
+      '.jd-dock a.wa{color:#111;background:#c4b49c;padding:0 16px;}' +
+      '.jd-dock a.wa:hover{background:#fff;}' +
+      '.jd-dock svg{width:16px;height:16px;flex-shrink:0;}' +
+      '.jd-dock .lbl-x{display:none;}' +
+      '@media(max-width:600px){.jd-dock{left:12px;right:12px;bottom:12px;justify-content:space-between;}.jd-dock a{flex:1;justify-content:center;padding:0 8px;}.jd-dock .lbl-x{display:inline;}}' +
+      '@media(prefers-reduced-motion:reduce){.jd-dock{transition:none;}}';
+    document.head.appendChild(st);
+
+    var dock = document.createElement('nav');
+    dock.className = 'jd-dock';
+    dock.setAttribute('aria-label', 'Contatti rapidi');
+    function voce(k, cls, label, extra, ext) {
+      return '<a class="' + cls + '" href="' + CONTATTI[k] + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' aria-label="' + label + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONE[k] + '</svg>' + extra + '</a>';
+    }
+    dock.innerHTML =
+      voce('wa', 'wa', 'Scrivimi su WhatsApp', '<span>WhatsApp</span>', true) +
+      voce('tel', 'tel', 'Chiamami', '<span class="lbl-x">Chiama</span>') +
+      voce('mail', 'mail', 'Scrivimi una mail', '<span class="lbl-x">Mail</span>');
+    document.body.appendChild(dock);
+
+    /* compare dopo il primo schermo; sparisce quando sono già visibili altri contatti (CTA, footer) */
+    var visibili = 0;
+    function aggiorna() {
+      var on = window.scrollY > window.innerHeight * 0.6 && visibili === 0 && !window._jdBanner;
+      dock.classList.toggle('on', on);
+    }
+    window._jdDockAggiorna = aggiorna;
+    var bersagli = document.querySelectorAll('.contatto-sala, footer, .footer-cta, [data-contatti]');
+    if ('IntersectionObserver' in window && bersagli.length) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.target._vis !== en.isIntersecting) {
+            visibili += en.isIntersecting ? 1 : -1;
+            en.target._vis = en.isIntersecting;
+          }
+        });
+        aggiorna();
+      });
+      bersagli.forEach(function (b) { b._vis = false; io.observe(b); });
+    }
+    window.addEventListener('scroll', aggiorna, { passive: true });
+    aggiorna();
+  }
+
+  /* ── CONSENSO COOKIE + GOOGLE ANALYTICS (GA4 parte solo dopo "Accetta") ── */
+  var GA_ID = 'G-WJ510ST5XG';
+  var CHIAVE = 'jd-consenso';
+
+  function caricaGA() {
+    if (window._jdGA || location.hostname !== 'juridabiankov.com') return;
+    window._jdGA = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+
+  function leggiConsenso() {
+    try { return localStorage.getItem(CHIAVE); } catch (e) { return null; }
+  }
+  function salvaConsenso(v) {
+    try { localStorage.setItem(CHIAVE, v); } catch (e) {}
+  }
+
+  /* usato dalla pagina privacy: "Cambia le preferenze" */
+  window.jdRiapriConsenso = function () {
+    try { localStorage.removeItem(CHIAVE); } catch (e) {}
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (n.indexOf('_ga') === 0) {
+        document.cookie = n + '=; Max-Age=0; path=/; domain=.juridabiankov.com';
+        document.cookie = n + '=; Max-Age=0; path=/';
+      }
+    });
+    location.reload();
+  };
+
+  function initConsenso() {
+    /* link Privacy in ogni footer */
+    document.querySelectorAll('footer').forEach(function (f) {
+      if (f.querySelector('a[href*="privacy"]')) return;
+      var box = f.querySelector('div') || f;
+      var a = document.createElement('a');
+      a.href = '/privacy.html'; a.textContent = 'Privacy';
+      if (box !== f) a.className = (box.querySelector('a') || {}).className || '';
+      box.appendChild(a);
+    });
+
+    var scelta = leggiConsenso();
+    if (scelta === 'si') { caricaGA(); return; }
+    if (scelta === 'no' || /\/card\//.test(location.pathname)) return;
+
+    var st = document.createElement('style');
+    st.textContent =
+      '.jd-consenso{position:fixed;left:24px;bottom:24px;z-index:520;max-width:380px;padding:22px 22px 18px;background:#1b1b1b;border:1px solid #2a2a2a;color:rgba(255,255,255,.72);' +
+      'font:300 13px/1.65 Inter,-apple-system,Helvetica,sans-serif;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;}' +
+      '.jd-consenso.on{opacity:1;transform:none;}' +
+      '.jd-consenso p{margin:0 0 16px;}' +
+      '.jd-consenso a{color:#c4b49c;text-decoration:none;}' +
+      '.jd-consenso .b{display:flex;gap:8px;}' +
+      '.jd-consenso button{flex:1;height:40px;border-radius:999px;font:600 10px/1 Inter,-apple-system,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;' +
+      'border:1px solid #c4b49c;background:transparent;color:#c4b49c;transition:background .2s,color .2s;}' +
+      '.jd-consenso button:hover,.jd-consenso button:focus-visible{background:#c4b49c;color:#111;outline:none;}' +
+      '@media(max-width:600px){.jd-consenso{left:12px;right:12px;bottom:12px;max-width:none;}}';
+    document.head.appendChild(st);
+
+    var box = document.createElement('div');
+    box.className = 'jd-consenso';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'Preferenze cookie');
+    box.innerHTML =
+      '<p>Uso cookie di analisi (Google Analytics) per capire quali pagine funzionano, solo se mi dai l\'ok. Niente pubblicità. <a href="/privacy.html">Privacy</a></p>' +
+      '<div class="b"><button type="button" data-v="no">Rifiuta</button><button type="button" data-v="si">Accetta</button></div>';
+    document.body.appendChild(box);
+    window._jdBanner = true;
+    requestAnimationFrame(function () { box.classList.add('on'); });
+
+    box.addEventListener('click', function (e) {
+      var v = e.target.getAttribute && e.target.getAttribute('data-v');
+      if (!v) return;
+      salvaConsenso(v);
+      if (v === 'si') caricaGA();
+      box.remove();
+      window._jdBanner = false;
+      if (window._jdDockAggiorna) window._jdDockAggiorna();
+    });
+  }
+
   /* ── INIT ── */
   function init() {
     document.querySelectorAll('[data-anim]').forEach(function (el) {
@@ -345,6 +529,8 @@
     initVideos();
     initMasonry();
     initLightbox();
+    initConsenso();
+    initContatti();
   }
 
   if (document.readyState === 'loading') {
