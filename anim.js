@@ -489,11 +489,15 @@
     /* link Privacy in ogni footer */
     document.querySelectorAll('footer').forEach(function (f) {
       if (f.querySelector('a[href*="privacy"]')) return;
-      var box = f.querySelector('div') || f;
+      /* nella riga dei link (Behance · LinkedIn · Instagram), con lo stesso stile; mai dentro la frase grande */
+      var riga = f.querySelector('.footer-links') || [].slice.call(f.querySelectorAll('div')).filter(function (d) {
+        return d.children.length && [].every.call(d.children, function (c) { return c.tagName === 'A'; }) && !d.querySelector('[data-polvere]');
+      })[0];
       var a = document.createElement('a');
       a.href = '/privacy.html'; a.textContent = 'Privacy';
-      if (box !== f) a.className = (box.querySelector('a') || {}).className || '';
-      box.appendChild(a);
+      if (riga) { a.className = (riga.querySelector('a') || {}).className || ''; riga.appendChild(a); return; }
+      var copy = f.querySelector('.footer-copy, .fc, [class*="copy"]');
+      if (copy) { a.style.cssText = 'color:inherit;text-decoration:none'; copy.appendChild(document.createTextNode(' · ')); copy.appendChild(a); }
     });
 
     var scelta = leggiConsenso();
@@ -519,7 +523,7 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', 'Preferenze cookie');
     box.innerHTML =
-      '<p>Uso cookie di analisi (Google Analytics) per capire quali pagine funzionano, solo se mi dai l\'ok. Niente pubblicità. <a href="/privacy.html">Privacy</a></p>' +
+      '<p>Usiamo cookie di analisi (Google Analytics) per capire quali pagine funzionano, solo se ci dai l\'ok. Niente pubblicità. <a href="/privacy.html">Privacy</a></p>' +
       '<div class="b"><button type="button" data-v="no">Rifiuta</button><button type="button" data-v="si">Accetta</button></div>';
     document.body.appendChild(box);
     window._jdBanner = true;

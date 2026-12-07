@@ -6,7 +6,7 @@
 // La parola si compone da una nuvola quando arriva; al passaggio del mouse si sfalda e si ricompone; il cursore
 // apre un varco nella polvere.
 import * as THREE from "./three.module.min.js";
-import { sciame } from "./sciame.js";
+import { sciame } from "./sciame.js?v=3";
 import { campiona, sfalda, dimPer } from "./campiona.js";
 
 const ORO = "#c4b49c", LUCE = "#fff3dc";
@@ -26,16 +26,25 @@ function creaPalco(touch) {
   const tanMezzo = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const P = { renderer, camera, touch, u: 1, voci: [], girando: false };
 
+  // Sul telefono la barra dell'indirizzo cambia innerHeight mentre si scorre: il canvas usa l'altezza GRANDE
+  // dello schermo (100lvh), fissa, così la polvere resta agganciata al testo e non si ricalcola a ogni scroll.
+  const sonda = document.createElement("div");
+  sonda.style.cssText = "position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none";
+  document.body.append(sonda);
   function misura() {
-    renderer.setSize(innerWidth, innerHeight, false);
-    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
-    P.u = (2 * camera.position.z * tanMezzo) / innerHeight;
+    const W = innerWidth, H = Math.max(sonda.offsetHeight, innerHeight);
+    if (W === P.W && H === P.H) return false;
+    P.W = W; P.H = H;
+    renderer.setSize(W, H, true);
+    camera.aspect = W / H; camera.updateProjectionMatrix();
+    P.u = (2 * camera.position.z * tanMezzo) / H;
+    return true;
   }
   misura();
   let attesa = 0;
   addEventListener("resize", () => {
     clearTimeout(attesa);
-    attesa = setTimeout(() => { misura(); P.voci.forEach((v) => v.costruisci(true)); }, 200);
+    attesa = setTimeout(() => { if (misura()) P.voci.forEach((v) => v.costruisci(true)); }, 200);
   });
 
   let ultimo = performance.now();
@@ -44,7 +53,7 @@ function creaPalco(touch) {
     renderer.setScissorTest(false);
     renderer.setRenderTarget(null);
     renderer.clear();
-    const W = innerWidth, H = innerHeight;
+    const W = P.W, H = P.H;
     for (const v of P.voci) {
       if (!v.attiva) continue;
       const r = v.el.getBoundingClientRect(), z = v.zona.getBoundingClientRect();

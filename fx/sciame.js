@@ -255,7 +255,7 @@ export function sciame(renderer, opz = {}) {
   const ndc = new THREE.Vector2(), ray = new THREE.Ray(), inv = new THREE.Matrix4();
   let mouseVisto = false, mouseOn = 0, premuto = 0, giu = false, ultimoMov = 0;
   const vivo = { mouse: opz.mouse ?? true };
-  function puntatore(x, y) { ndc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1); mouseVisto = true; ultimoMov = performance.now(); }
+  function puntatore(x, y) { ndc.set((x / (renderer.domElement.clientWidth || innerWidth)) * 2 - 1, -(y / (renderer.domElement.clientHeight || innerHeight)) * 2 + 1); mouseVisto = true; ultimoMov = performance.now(); }
   const onMove = (e) => puntatore(e.clientX, e.clientY);
   const onDown = (e) => { puntatore(e.clientX, e.clientY); if (e.pointerType === "mouse") giu = true; };
   const onUp = () => { giu = false; };

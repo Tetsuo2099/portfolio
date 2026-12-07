@@ -91,7 +91,7 @@
     .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
     @media(max-width:700px){.magazine{grid-template-columns:1fr;}.sidebar{position:relative;top:0;height:auto;padding:36px 24px;border-right:none;border-bottom:1px solid var(--hairline);}.sb-nav{margin-top:32px;}.hero-text,.next,footer{padding-left:24px;padding-right:24px;}.ch-hd{padding:20px 24px;}.ch-nota{padding:40px 24px;}.id{grid-template-columns:1fr;}.it,.iq{grid-template-columns:1fr 1fr;}header{padding:0 24px;}.hero-text{left:0;right:0;}.parete-hero{grid-template-columns:1fr 1fr;}.parete-hero img:nth-child(n+3){display:none;}.hero-titolo video{object-fit:contain;}}
   </style>
-  <link rel="stylesheet" href="../anim.css?v=14">
+  <link rel="stylesheet" href="../anim.css?v=15">
   <link rel="stylesheet" href="../cinema.css?v=3">
   <script type="application/ld+json">
 {
@@ -243,6 +243,6 @@
     const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){ids.forEach(i=>ls[i]?.classList.remove('active'));ls[x.target.id]?.classList.add('active');}}),{rootMargin:'-30% 0px -60% 0px'});
     ids.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
   </script>
-  <script src="../anim.js?v=13" defer></script>
+  <script src="../anim.js?v=15" defer></script>
 </body>
 </html>

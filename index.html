@@ -401,9 +401,11 @@
       .footer-bottom { flex-direction: column; gap: 24px; align-items: flex-start; }
       .footer-links { flex-wrap: wrap; gap: 20px; }
       .service-tag { padding: 16px 20px; }
+      .services-row { flex-direction: column; }
+      .service-tag { border-right: none; border-bottom: 1px solid var(--hairline); width: 100%; padding: 18px 4px; }
     }
   </style>
-  <link rel="stylesheet" href="anim.css?v=14">
+  <link rel="stylesheet" href="anim.css?v=15">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -713,7 +715,7 @@
         <a href="https://www.linkedin.com/in/juri-dabiankov-51998220/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://www.instagram.com/juridabiankov" target="_blank" rel="noopener">Instagram</a>
       </div>
-      <span class="footer-copy">© 2025 Juri Dabiankov Studio — Roma</span>
+      <span class="footer-copy">© 2026 Juri Dabiankov Studio — Roma</span>
     </div>
   </footer>
 
@@ -806,10 +808,47 @@
       });
       track.addEventListener('scroll', updateBtns, { passive: true });
       updateBtns();
+
+      /* scorrimento automatico continuo: i lavori sfilano da soli; si ferma quando la mano o il mouse
+         sono sopra la striscia e riparte dopo; in loop grazie a una copia nascosta delle schede */
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var orig = [].slice.call(track.children);
+      orig.forEach(function (c) {
+        var k = c.cloneNode(true);
+        k.setAttribute('aria-hidden', 'true'); k.setAttribute('tabindex', '-1');
+        k.querySelectorAll('a, button').forEach(function (x) { x.setAttribute('tabindex', '-1'); });
+        track.appendChild(k);
+      });
+      var VEL = 38;                 /* px al secondo */
+      var pos = track.scrollLeft, fermo = 0, visibile = false, ultimo = 0, attivo = false;
+      function meta() { return orig.length ? (track.children[orig.length].offsetLeft - track.children[0].offsetLeft) : 0; }
+      function pausa(ms) { fermo = performance.now() + ms; track.style.scrollSnapType = ''; }
+      function giro(t) {
+        if (!visibile) { attivo = false; return; }
+        var dt = Math.min((t - ultimo) / 1000, 0.05); ultimo = t;
+        if (t > fermo) {
+          if (track.style.scrollSnapType !== 'none') { track.style.scrollSnapType = 'none'; pos = track.scrollLeft; }
+          if (Math.abs(track.scrollLeft - pos) > 2) pos = track.scrollLeft;   /* l'utente ha spostato */
+          pos += VEL * dt;
+          var m = meta(); if (m && pos >= m) pos -= m;
+          track.scrollLeft = pos;
+        }
+        requestAnimationFrame(giro);
+      }
+      function avvia() { if (!attivo && visibile) { attivo = true; ultimo = performance.now(); requestAnimationFrame(giro); } }
+      ['pointerdown', 'touchstart', 'wheel'].forEach(function (ev) {
+        track.addEventListener(ev, function () { pausa(4000); }, { passive: true });
+      });
+      track.addEventListener('mouseenter', function () { pausa(1e9); });
+      track.addEventListener('mouseleave', function () { pausa(600); });
+      track.addEventListener('focusin', function () { pausa(1e9); });
+      track.addEventListener('focusout', function () { pausa(600); });
+      [btnPrev, btnNext].forEach(function (b) { b.addEventListener('click', function () { pausa(5000); }); });
+      new IntersectionObserver(function (e) { visibile = e[0].isIntersecting; avvia(); }).observe(track);
     })();
   </script>
 
-  <script src="anim.js?v=13" defer></script>
-  <script type="module" src="fx/parole.js?v=2"></script>
+  <script src="anim.js?v=15" defer></script>
+  <script type="module" src="fx/parole.js?v=3"></script>
 </body>
 </html>

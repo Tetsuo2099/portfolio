@@ -27,7 +27,7 @@ if (parole.length && !reduce && webgl) {
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      (modulo ||= import("./polvere.js?v=2"))
+      (modulo ||= import("./polvere.js?v=3"))
         .then((m) => m.aggiungi(el, { touch, rivelato: quando }))
         .catch((err) => { el.classList.remove("polvere"); console.warn("polvere non disponibile:", err); });
     }, { rootMargin: "150% 0px" });

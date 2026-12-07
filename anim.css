@@ -376,7 +376,7 @@ body.nav-open .nav-mobile {
 [data-polvere].polvere { opacity: 0; }             /* il testo resta per Google e screen reader; a vista è polvere */
 .cta-polvere { color: inherit; text-decoration: none; outline: none; }
 .cta-polvere:focus-visible { outline: 1px solid #c4b49c; outline-offset: .08em; }
-.fx-polvere { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 150; pointer-events: none; }
+.fx-polvere { position: fixed; top: 0; left: 0; z-index: 150; pointer-events: none; }
 
 /* ── TITOLI DELLE INTESTAZIONI (fx/titoli.js) — un ingresso per pagina, fatto con le lettere ── */
 h1.entrata .line { overflow: visible; }
