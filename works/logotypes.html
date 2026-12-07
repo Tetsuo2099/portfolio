@@ -163,6 +163,7 @@
         <div class="sb-nav-lbl">Capitoli</div>
         <a class="active" href="#ch01"><div class="dot"></div><span class="nl">Selezione</span></a>
         <a href="#ch02"><div class="dot"></div><span class="nl">Dettagli</span></a>
+        <a href="#ch03"><div class="dot"></div><span class="nl">Diamante</span></a>
       </div>
     </aside>
     <div class="scroll-col">
@@ -190,6 +191,19 @@
         </div>
         <div class="ig"></div>
         <div class="if" data-anim="img"><img alt="Logotipi &amp; Logo Design — Dettagli — immagine 10" src="../projects/logotypes/images/10.jpg" loading="lazy"></div>
+      <div id="ch03" class="ch">
+        <div class="ch-hd"><span class="ch-n">03</span><div class="ch-r"></div><span class="ch-t">Diamante · 2020</span></div>
+        <div class="if" data-anim="img"><img alt="Logo Diamante giallo su fondo nero, con le linee di costruzione" src="../projects/logotypes/diamante/diamante-giallo-nero.webp" loading="lazy"></div>
+        <div class="ig"></div>
+        <div class="it" data-anim="img">
+          <img alt="Logo Diamante nero su fondo giallo" src="../projects/logotypes/diamante/diamante-nero-giallo.webp" loading="lazy">
+          <img alt="Logo Diamante bianco su fondo nero" src="../projects/logotypes/diamante/diamante-bianco-nero.webp" loading="lazy">
+          <img alt="Logo Diamante bianco su fondo giallo" src="../projects/logotypes/diamante/diamante-bianco-giallo.webp" loading="lazy">
+        </div>
+        <div class="ig"></div>
+        <div class="if" data-anim="img"><img alt="Logo Diamante: sistema di varianti tra simbolo e logotipo su bianco, giallo e nero" src="../projects/logotypes/diamante/diamante-varianti.webp" loading="lazy"></div>
+        <div class="ig"></div>
+        <div class="if" data-anim="img"><img alt="Logo Diamante: studio del lettering" src="../projects/logotypes/diamante/diamante-lettering.webp" loading="lazy"></div>
       </div>
     </div>
   </div>
@@ -197,7 +211,7 @@
   <a class="next" href="safari-arte.html"><div><span class="next-lbl">Progetto successivo</span><div class="next-t">SAFARI<br><em>D'ARTE</em></div></div><span class="arr">→</span></a>
   <footer><div><a href="https://www.behance.net/juridabiankov" target="_blank" rel="noopener">Behance</a><a href="https://www.instagram.com/juridabiankov" target="_blank" rel="noopener">Instagram</a></div><span class="fc">© 2025 Juri Dabiankov Studio</span></footer>
   <script>
-    const ids=['ch01','ch02'],ls={};
+    const ids=['ch01','ch02','ch03'],ls={};
     ids.forEach(id=>ls[id]=document.querySelector(`a[href="#${id}"]`));
     const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){ids.forEach(i=>ls[i]?.classList.remove('active'));ls[x.target.id]?.classList.add('active');}}),{rootMargin:'-30% 0px -60% 0px'});
     ids.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});

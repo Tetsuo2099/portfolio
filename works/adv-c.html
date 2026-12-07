@@ -293,16 +293,16 @@
       <div class="sb-meta">
         <div class="sb-meta-item">
           <div class="k">Clienti</div>
-          <div class="v">Bepanthen · Nasal Spray<br>Pigeon · MiraLAX<br>Schweppes · Spontex · Coca&#8209;Cola</div>
+          <div class="v">Bepanthen · Nasal Spray<br>Pigeon · MiraLAX<br>Schweppes · Spontex · Coca&#8209;Cola<br>Diamante</div>
         </div>
         <div class="sb-meta-item">
           <div class="k">Servizi</div>
-          <div class="v">Art Direction<br>Product Visualization<br>Retouching</div>
+          <div class="v">Art Direction<br>Product Visualization<br>Retouching · Locandine evento</div>
         </div>
       </div>
 
       <p class="sb-brief">
-        Sette brand internazionali, sette linguaggi visivi. Un solo obiettivo: fare in modo che il prodotto <em>non si possa ignorare.</em>
+        Brand internazionali e progetti indipendenti, linguaggi visivi diversi. Un solo obiettivo: fare in modo che il prodotto <em>non si possa ignorare.</em>
       </p>
 
       <div class="sb-clients">
@@ -334,6 +334,10 @@
         <a class="sb-client-link" href="#cocacola">
           <div class="cl-dot"></div>
           <div><div class="cl-name">Coca&#8209;Cola</div><div class="cl-type">Key Visual · Hero</div></div>
+        </a>
+        <a class="sb-client-link" href="#diamante">
+          <div class="cl-dot"></div>
+          <div><div class="cl-name">Diamante</div><div class="cl-type">Locandina Evento</div></div>
         </a>
       </div>
     </aside>
@@ -475,6 +479,23 @@
         </div>
       </div>
 
+      <!-- ── DIAMANTE ── -->
+      <div id="diamante" class="client-block">
+        <div class="client-header">
+          <h3 class="client-name">DIA&shy;<em>MANTE</em></h3>
+          <div class="client-info">
+            <div class="ci-type">Locandina Evento</div>
+            <div class="ci-year">2021</div>
+          </div>
+        </div>
+        <div class="img-trio" data-anim="img">
+          <img alt="Locandina Diamante Live Set, 2 agosto 2021 al Parco Trotter, versione magenta e blu" src="../projects/eventi/diamante/diamante-live-01.webp" loading="lazy">
+          <img alt="Locandina Diamante Live Set, 2 agosto 2021 al Parco Trotter, versione verde acqua" src="../projects/eventi/diamante/diamante-live-02.webp" loading="lazy">
+          <img alt="Locandina Diamante Live Set, 2 agosto 2021 al Parco Trotter, versione gialla" src="../projects/eventi/diamante/diamante-live-03.webp" loading="lazy">
+        </div>
+        <p class="img-caption">Live Set · Parco Trotter, 2 agosto 2021 · tre varianti colore · <a href="logotypes.html#ch03" style="color:var(--accent);text-decoration:none">il logotipo →</a></p>
+      </div>
+
     </div><!-- /scroll-col -->
   </div><!-- /magazine -->
 
@@ -494,7 +515,7 @@
   </footer>
 
   <script>
-    const sections = ['bepanthen','nasalspray','pigeon','miralax','schweppes','spontex','cocacola'];
+    const sections = ['bepanthen','nasalspray','pigeon','miralax','schweppes','spontex','cocacola','diamante'];
     const links = Object.fromEntries(sections.map(id => [id, document.querySelector(`a[href="#${id}"]`)]));
     const obs = new IntersectionObserver(entries => {
       entries.forEach(e => {
