@@ -376,6 +376,46 @@
     return h.slice(0, i + 5) + encodeURIComponent(testo);
   }
 
+  /* ── FINE CASO STUDIO: «Un progetto come questo?» + WhatsApp / telefono / mail ──
+     Solo sulle pagine works/ che non hanno già un blocco contatti (Cinema, Sampdoria hanno il loro).
+     Il messaggio WhatsApp cita la pagina da sé: conFonte() aggiunge «(pagina <nome progetto>)». */
+  function initFineCaso() {
+    if (!/\/works\//.test(location.pathname)) return;
+    if (document.querySelector('.contatto-sala, [data-contatti], meta[http-equiv="refresh"]')) return;
+    var dopo = document.querySelector('a.next') || document.querySelector('footer');
+    if (!dopo) return;
+    var st = document.createElement('style');
+    st.textContent =
+      '.jd-fine{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;padding:120px 64px;border-top:1px solid #2a2a2a;background:#111;color:#fff;font-family:Inter,-apple-system,Helvetica,sans-serif;}' +
+      '.jd-fine .lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#78786e;margin:0 0 24px;}' +
+      '.jd-fine h2{font-size:clamp(34px,4.6vw,68px);font-weight:800;line-height:.95;letter-spacing:-.03em;text-transform:uppercase;margin:0;}' +
+      '.jd-fine h2 em{font-style:normal;color:#c4b49c;}' +
+      '.jd-fine p{font-size:15px;line-height:1.7;color:#78786e;max-width:440px;margin:24px 0 0;}' +
+      '.jd-fine .az{display:flex;flex-direction:column;}' +
+      '.jd-fine .az a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid #2a2a2a;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:#fff;transition:color .2s,padding .3s;}' +
+      '.jd-fine .az a:first-child{border-top:1px solid #2a2a2a;}' +
+      '.jd-fine .az a span:last-child{color:#78786e;letter-spacing:.06em;text-transform:none;font-size:14px;}' +
+      '.jd-fine .az a:hover{color:#c4b49c;padding-left:8px;}' +
+      '.jd-fine .az a.wa{color:#c4b49c;}' +
+      '@media(max-width:900px){.jd-fine{grid-template-columns:1fr;gap:40px;padding:80px 24px;}}' +
+      '@media(prefers-reduced-motion:reduce){.jd-fine .az a{transition:none;}}';
+    document.head.appendChild(st);
+    var s = document.createElement('section');
+    s.className = 'jd-fine';
+    s.setAttribute('data-contatti', '');
+    s.setAttribute('aria-label', 'Contatti');
+    s.innerHTML =
+      '<div><p class="lbl">Ti serve qualcosa di simile?</p>' +
+      '<h2>Un progetto<br>come <em>questo?</em></h2>' +
+      '<p>Raccontaci cosa ti serve: ti rispondiamo entro 24 ore lavorative. La prima chiacchierata è gratuita.</p></div>' +
+      '<div class="az">' +
+      '<a class="wa" href="https://wa.me/390694533770?text=' + encodeURIComponent('Ciao Juri, ti scrivo dal sito: vorrei un progetto simile. ') + '" target="_blank" rel="noopener"><span>WhatsApp</span><span>Scrivici in chat</span></a>' +
+      '<a href="' + CONTATTI.tel + '"><span>Telefono</span><span>06 9453 3770</span></a>' +
+      '<a href="mailto:info@juridabiankov.com?subject=' + encodeURIComponent('Un progetto come ' + nomePagina()) + '"><span>Email</span><span>info@juridabiankov.com</span></a>' +
+      '</div>';
+    dopo.parentNode.insertBefore(s, dopo);
+  }
+
   function initContatti() {
     /* tracciamento: ogni clic su WhatsApp, telefono o mail diventa un evento (GA4 quando sarà installato) */
     document.addEventListener('click', function (e) {
@@ -552,6 +592,7 @@
     initMasonry();
     initLightbox();
     initConsenso();
+    initFineCaso();
     initContatti();
   }
 
