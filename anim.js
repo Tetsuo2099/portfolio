@@ -530,7 +530,7 @@
     document.querySelectorAll('footer').forEach(function (f) {
       if (f.querySelector('a[href*="privacy"]')) return;
       /* nella riga dei link (Behance · LinkedIn · Instagram), con lo stesso stile; mai dentro la frase grande */
-      var riga = f.querySelector('.footer-links') || [].slice.call(f.querySelectorAll('div')).filter(function (d) {
+      var riga = f.querySelector('.footer-links:not(.footer-servizi)') || [].slice.call(f.querySelectorAll('div')).filter(function (d) {
         return d.children.length && [].every.call(d.children, function (c) { return c.tagName === 'A'; }) && !d.querySelector('[data-polvere]');
       })[0];
       var a = document.createElement('a');
