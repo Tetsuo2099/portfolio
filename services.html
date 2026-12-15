@@ -401,6 +401,11 @@
       .secondary-item { border-right: none; }
       .secondary-item:nth-child(3) { border-bottom: 1px solid var(--hairline); }
     }
+    .agenzia-band { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 40px 64px; border-top: 1px solid var(--hairline); }
+    .agenzia-band a { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--accent); transition: opacity .2s; }
+    .agenzia-band a::after { content: ' →'; }
+    .agenzia-band a:hover { opacity: .65; }
+    @media (max-width: 900px) { .agenzia-band { padding: 32px 24px; } }
   </style>
   <link rel="stylesheet" href="anim.css?v=15">
   <!-- Servizi a scroll: finché la sequenza 3D non è pronta, le parole restano nascoste (niente lampo della versione di riserva).
@@ -617,6 +622,11 @@
       </a>
 
     </div>
+  </section>
+
+  <section class="agenzia-band" data-anim>
+    <span class="section-label">Agenzia di comunicazione a Roma</span>
+    <a href="agenzia-comunicazione-roma.html">Come lavoriamo, clienti e domande frequenti</a>
   </section>
 
   <footer>
