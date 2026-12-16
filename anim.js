@@ -1,5 +1,8 @@
 (function () {
   'use strict';
+  /* lingua della pagina: le pagine in /en/ hanno <html lang="en"> */
+  var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  function T(it, en) { return EN ? en : it; }
 
   /* ── SCROLL REVEAL ── */
   var obs = new IntersectionObserver(function (entries) {
@@ -107,7 +110,7 @@
     /* contatti diretti nel menu */
     var cont = document.createElement('div');
     cont.style.cssText = 'display:flex;gap:8px;margin-top:36px;';
-    [['WhatsApp', CONTATTI.wa, true], ['Chiama', CONTATTI.tel], ['Mail', CONTATTI.mail]].forEach(function (c, i) {
+    [['WhatsApp', CONTATTI.wa, true], [T('Chiama', 'Call'), CONTATTI.tel], ['Mail', CONTATTI.mail]].forEach(function (c, i) {
       var a = document.createElement('a');
       a.href = c[1]; a.textContent = c[0];
       if (c[2]) { a.target = '_blank'; a.rel = 'noopener'; }
@@ -285,8 +288,8 @@
     var imgEl = document.createElement('img');
     var closeBtn = document.createElement('button');
     closeBtn.className = 'jd-lightbox-close';
-    closeBtn.setAttribute('aria-label', 'Chiudi');
-    closeBtn.textContent = 'Chiudi ✕';
+    closeBtn.setAttribute('aria-label', T('Chiudi', 'Close'));
+    closeBtn.textContent = T('Chiudi ✕', 'Close ✕');
     var prevBtn = document.createElement('button');
     prevBtn.className = 'jd-lightbox-prev';
     prevBtn.setAttribute('aria-label', 'Immagine precedente');
@@ -349,9 +352,9 @@
 
   /* ── CONTATTI: dock fisso + tracciamento clic (WhatsApp / telefono / mail) ── */
   var CONTATTI = {
-    wa:   'https://wa.me/390694533770?text=' + encodeURIComponent('Ciao Juri, ti scrivo dal sito per un progetto: '),
+    wa:   'https://wa.me/390694533770?text=' + encodeURIComponent(T('Ciao Juri, ti scrivo dal sito per un progetto: ', 'Hi Juri, I\'m writing from your website about a project: ')),
     tel:  'tel:+390694533770',
-    mail: 'mailto:info@juridabiankov.com?subject=' + encodeURIComponent('Nuovo progetto')
+    mail: 'mailto:info@juridabiankov.com?subject=' + encodeURIComponent(T('Nuovo progetto', 'New project'))
   };
   var ICONE = {
     wa: '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z" fill="currentColor"/>',
@@ -366,13 +369,13 @@
   }
   function conFonte(h) {
     var i = h.indexOf('text=');
-    if (i < 0) return h + (h.indexOf('?') < 0 ? '?' : '&') + 'text=' + encodeURIComponent('Ciao Juri, ti scrivo dal sito (pagina ' + nomePagina() + '): ');
+    if (i < 0) return h + (h.indexOf('?') < 0 ? '?' : '&') + 'text=' + encodeURIComponent(T('Ciao Juri, ti scrivo dal sito (pagina ', 'Hi Juri, I\'m writing from your website (page ') + nomePagina() + '): ');
     var testo;
     try { testo = decodeURIComponent(h.slice(i + 5).replace(/\+/g, ' ')); } catch (err) { return h; }
-    if (testo.indexOf('(pagina ') > -1) return h;
-    testo = testo.indexOf('dal sito') > -1
-      ? testo.replace('dal sito', 'dal sito (pagina ' + nomePagina() + ')')
-      : '[pagina ' + nomePagina() + '] ' + testo;
+    if (testo.indexOf('(pagina ') > -1 || testo.indexOf('(page ') > -1) return h;
+    if (testo.indexOf('dal sito') > -1) testo = testo.replace('dal sito', 'dal sito (pagina ' + nomePagina() + ')');
+    else if (testo.indexOf('your website') > -1) testo = testo.replace('your website', 'your website (page ' + nomePagina() + ')');
+    else testo = '[' + T('pagina ', 'page ') + nomePagina() + '] ' + testo;
     return h.slice(0, i + 5) + encodeURIComponent(testo);
   }
 
@@ -453,15 +456,15 @@
 
     var dock = document.createElement('nav');
     dock.className = 'jd-dock';
-    dock.setAttribute('aria-label', 'Contatti rapidi');
+    dock.setAttribute('aria-label', T('Contatti rapidi', 'Quick contacts'));
     function voce(k, cls, label, extra, ext) {
       return '<a class="' + cls + '" href="' + CONTATTI[k] + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' aria-label="' + label + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONE[k] + '</svg>' + extra + '</a>';
     }
     dock.innerHTML =
-      voce('wa', 'wa', 'Scrivici su WhatsApp', '<span>WhatsApp</span>', true) +
-      voce('tel', 'tel', 'Chiamaci', '<span class="lbl-x">Chiama</span>') +
-      voce('mail', 'mail', 'Scrivici una mail', '<span class="lbl-x">Mail</span>');
+      voce('wa', 'wa', T('Scrivici su WhatsApp', 'Message us on WhatsApp'), '<span>WhatsApp</span>', true) +
+      voce('tel', 'tel', T('Chiamaci', 'Call us'), '<span class="lbl-x">' + T('Chiama', 'Call') + '</span>') +
+      voce('mail', 'mail', T('Scrivici una mail', 'Email us'), '<span class="lbl-x">Mail</span>');
     document.body.appendChild(dock);
 
     /* compare dopo il primo schermo; sparisce quando sono già visibili altri contatti (CTA, footer) */
@@ -534,7 +537,7 @@
         return d.children.length && [].every.call(d.children, function (c) { return c.tagName === 'A'; }) && !d.querySelector('[data-polvere]');
       })[0];
       var a = document.createElement('a');
-      a.href = '/privacy.html'; a.textContent = 'Privacy';
+      a.href = T('/privacy.html', '/en/privacy.html'); a.textContent = 'Privacy';
       if (riga) { a.className = (riga.querySelector('a') || {}).className || ''; riga.appendChild(a); return; }
       var copy = f.querySelector('.footer-copy, .fc, [class*="copy"]');
       if (copy) { a.style.cssText = 'color:inherit;text-decoration:none'; copy.appendChild(document.createTextNode(' · ')); copy.appendChild(a); }
@@ -561,10 +564,11 @@
     var box = document.createElement('div');
     box.className = 'jd-consenso';
     box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', 'Preferenze cookie');
+    box.setAttribute('aria-label', T('Preferenze cookie', 'Cookie preferences'));
     box.innerHTML =
-      '<p>Usiamo cookie di analisi (Google Analytics) per capire quali pagine funzionano, solo se ci dai l\'ok. Niente pubblicità. <a href="/privacy.html">Privacy</a></p>' +
-      '<div class="b"><button type="button" data-v="no">Rifiuta</button><button type="button" data-v="si">Accetta</button></div>';
+      T('<p>Usiamo cookie di analisi (Google Analytics) per capire quali pagine funzionano, solo se ci dai l\'ok. Niente pubblicità. <a href="/privacy.html">Privacy</a></p>',
+        '<p>We use analytics cookies (Google Analytics) to see which pages work, only if you say yes. No advertising. <a href="/en/privacy.html">Privacy</a></p>') +
+      '<div class="b"><button type="button" data-v="no">' + T('Rifiuta', 'Decline') + '</button><button type="button" data-v="si">' + T('Accetta', 'Accept') + '</button></div>';
     document.body.appendChild(box);
     window._jdBanner = true;
     requestAnimationFrame(function () { box.classList.add('on'); });
