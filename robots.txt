@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /docs/
-Disallow: /preview.html
-Disallow: /works/case-study-demo.html
 
 Sitemap: https://juridabiankov.com/sitemap.xml
