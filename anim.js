@@ -125,7 +125,7 @@
     footer.style.cssText = 'position:absolute;bottom:40px;left:36px;right:36px;display:flex;gap:24px;';
     [['Instagram','https://www.instagram.com/juridabiankov'],
      ['Behance','https://www.behance.net/juridabiankov'],
-     ['LinkedIn','https://www.linkedin.com/in/juridabiankov']].forEach(function(item) {
+     ['LinkedIn','https://www.linkedin.com/in/juri-dabiankov-51998220/']].forEach(function(item) {
       var a = document.createElement('a');
       a.href = item[1]; a.target = '_blank'; a.textContent = item[0];
       a.style.cssText = 'font-family:Inter,-apple-system,Helvetica,sans-serif;font-size:10px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,0.3);transition:color 0.2s;';
