@@ -28,3 +28,27 @@ projects/logo-identita/loghi-vari/images/Buddy_logotipo.pdf
 # Anteprime di prova (mai online)
 _anteprima/
 .playwright-cli/
+
+# Note di lavoro e PDF dei clienti (mai online: sul sito solo JPG/WebP)
+INSERISCI_QUI.txt
+cover_INSERISCI_QUI.txt
+projects/**/README.txt
+projects/**/*.pdf
+
+# Materiali di lavoro dei clienti rimasti nella cartella (non usati dalle pagine).
+# Per pubblicare un file nuovo da qui: git add -f <file>
+/projects/brand-identity/Balance/
+/projects/brand-identity/bloom-valley/amazon/
+/projects/brand-identity/scrubols/adv/
+/projects/brand-identity/scrubols/foto/
+/projects/centro-ippico-punta-ala/social/
+/projects/eventi/altaroma/extra/
+/projects/logotypes/extra/
+/projects/logotypes/mattias-burling/
+/projects/logotypes/images/Schermata*
+/projects/scrubols/images/Feed_scrubols_*
+/projects/social-media/balance-amazon/
+.claude/
+.superpowers/
+/projects/packaging/balance-amazon/images/brand_B.jpg
+/projects/packaging/balance-amazon/images/mockup_alt.jpg
