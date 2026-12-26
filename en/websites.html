@@ -203,6 +203,7 @@
       line-height: 0.88; letter-spacing: -0.03em; text-transform: uppercase;
       color: var(--ink); margin-bottom: 32px;
     }
+    @media (max-width: 600px) { .hero-title { font-size: 15vw; } }   /* parole lunghe intere anche sul telefono */
     .hero-title .line { display: block; overflow: hidden; }
     .hero-title .line span { display: block; }
     .hero-tagline { font-size: 14px; color: rgba(255,255,255,0.5); letter-spacing: 0.04em; max-width: 480px; line-height: 1.7; }
@@ -367,7 +368,7 @@
       .passo + .passo { border-top: 1px solid var(--hairline); }
     }
   </style>
-  <link rel="stylesheet" href="/anim.css?v=16">
+  <link rel="stylesheet" href="/anim.css?v=17">
 </head>
 <body>
 
@@ -570,7 +571,7 @@
       header.classList.toggle('scrolled', !entries[0].isIntersecting);
     }, { threshold: 0.05 }).observe(hero);
   </script>
-  <script src="/anim.js?v=23" defer></script>
+  <script src="/anim.js?v=24" defer></script>
   <script type="module" src="/fx/passi.js?v=3"></script>
 </body>
 </html>

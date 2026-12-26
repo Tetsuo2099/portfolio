@@ -503,3 +503,17 @@ h1[data-entrata="inchiostro"] .lettera { opacity: 0; animation: jd-inchiostro 1.
 @media (prefers-reduced-motion: reduce) {
   h1.entrata .lettera { clip-path: none !important; filter: none !important; transform: none !important; }
 }
+
+/* ── TELEFONI STRETTI: niente esce dallo schermo ── */
+.magazine > * { min-width: 0; }
+@media (max-width: 600px) {
+  body footer { flex-wrap: wrap; gap: 16px 24px; }
+  footer:has(> .fc) > div { display: flex; flex-wrap: wrap; row-gap: 12px; }
+}
+@media (max-width: 380px) {
+  .meta-item { min-width: 0; padding-left: 16px !important; padding-right: 16px !important; }
+  .meta-item .mv { overflow-wrap: anywhere; }
+  .page-headline { font-size: 14vw !important; }
+  .page > .left, .page > .right { min-width: 0; }
+  .passi-3d.attivo .passo h3 { font-size: 34px !important; }
+}

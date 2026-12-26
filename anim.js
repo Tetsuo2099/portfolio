@@ -455,6 +455,7 @@
       '.jd-dock svg{width:16px;height:16px;flex-shrink:0;}' +
       '.jd-dock .lbl-x{display:none;}' +
       '@media(max-width:600px){.jd-dock{left:12px;right:12px;bottom:12px;justify-content:space-between;}.jd-dock a{flex:1;justify-content:center;padding:0 8px;}.jd-dock .lbl-x{display:inline;}}' +
+      '@media(max-width:360px){.jd-dock a{padding:0 4px;gap:6px;letter-spacing:.02em;}.jd-dock a.wa{padding:0 10px;}}' +
       '@media(prefers-reduced-motion:reduce){.jd-dock{transition:none;}}';
     document.head.appendChild(st);
 
