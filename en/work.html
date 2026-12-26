@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work — Juri Dabiankov Studio, agency in Rome</title>
+  <meta name="description" content="Selected work by Juri Dabiankov Studio, agency from Rome: brand identity, events, packaging, websites, campaigns and film posters.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Work — Juri Dabiankov Studio, agency in Rome">
+  <meta property="og:description" content="Selected work by Juri Dabiankov Studio, agency from Rome: brand identity, events, packaging, websites, campaigns and film posters.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://juridabiankov.com/images/og-cover.jpg">
+  <link rel="alternate" hreflang="it" href="https://juridabiankov.com/works.html">
+  <link rel="alternate" hreflang="en" href="https://juridabiankov.com/en/work.html">
+  <link rel="alternate" hreflang="x-default" href="https://juridabiankov.com/works.html">
+  <link rel="canonical" href="https://juridabiankov.com/en/work.html">
+  <meta property="og:url" content="https://juridabiankov.com/en/work.html">
+  <meta property="og:site_name" content="Juri Dabiankov Studio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="/fonts/inter.css?v=1" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --canvas:   #111111;
+      --surface:  #1b1b1b;
+      --hairline: #2a2a2a;
+      --ink:      #ffffff;
+      --muted:    #9a9a90;
+      --accent:   #c4b49c;
+      --sans: 'Inter', -apple-system, Helvetica, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 200;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--hairline);
+      height: 64px;
+      padding: 0 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-link { display: flex; align-items: center; height: 22px; text-decoration: none; }
+    .logo-link img { height: 40px; width: auto; display: block; filter: invert(1); }
+
+    nav { display: flex; align-items: center; gap: 40px; }
+    nav a {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.10em;
+      text-transform: uppercase; text-decoration: none;
+      color: var(--ink); opacity: 0.5; transition: opacity 0.2s;
+    }
+    nav a.active, nav a:hover { opacity: 1; }
+
+    /* ── MAIN ── */
+    main { padding-top: 64px; }
+
+    /* ── WORKS INTRO ── */
+    .works-intro {
+      padding: 52px 64px 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 32px;
+    }
+
+    .works-label {
+      margin: 0; font-weight: 400;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── FILTER TABS ── */
+    .filters {
+      display: flex;
+      gap: 0;
+      align-items: center;
+    }
+
+    .filter-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 8px 14px 6px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: var(--muted);
+      transition: color 0.2s, border-color 0.25s;
+      white-space: nowrap;
+    }
+    .filter-btn:hover { color: var(--ink); }
+    .filter-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
+    /* ── PROJECT LIST ── */
+    #projectsList { padding: 0; }
+
+    /* ── PROJECT ITEM ── */
+    .project-item {
+      display: block;
+      border-bottom: 1px solid var(--hairline);
+      text-decoration: none;
+      color: inherit;
+      background: transparent;
+      transition: background 0.35s;
+    }
+    .project-item:hover { background: var(--surface); }
+
+    .project-inner {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      align-items: stretch;
+      min-height: 380px;
+    }
+
+    /* ── META COLUMN ── */
+    .project-meta {
+      padding: 52px 40px 52px 64px;
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .project-num {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.07em;
+      position: relative;
+      padding-bottom: 14px;
+    }
+    .project-num::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-item:hover .project-num::after { width: 28px; }
+
+    .project-title {
+      font-family: var(--sans);
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+    }
+    .project-title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .project-year {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+    .tag {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--hairline);
+      color: var(--muted);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .project-item:hover .tag {
+      border-color: rgba(196,180,156,0.3);
+      color: var(--ink);
+    }
+
+    .view-link {
+      margin-top: 8px;
+      font-size: 12px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .view-link::after { content: '→'; }
+    .project-item:hover .view-link {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .project-did { font-size: 14px; line-height: 1.6; color: var(--muted); }
+    .nota-lingua { padding: 20px 64px; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--hairline); }
+    @media (max-width: 900px) { .nota-lingua { padding: 16px 24px; } }
+
+    /* ── IMAGES COLUMN (crossfade) ── */
+    .project-images {
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .img-strip {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .img-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .img-wrap:nth-child(1) { z-index: 1; }
+    .img-wrap:nth-child(2) {
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .img-wrap:nth-child(3) { display: none; }
+
+    .project-item:hover .img-wrap:nth-child(2) { opacity: 1; }
+
+    .img-wrap img,
+    .img-ph {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-item:hover .img-wrap img,
+    .project-item:hover .img-ph {
+      transform: scale(1.04);
+    }
+
+    /* Placeholder colours (dark palette) */
+    .img-ph {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.62);
+    }
+    .ph-a { background: #1e1e1e; }
+    .ph-b { background: #222222; }
+    .ph-c { background: #262626; }
+    .ph-d { background: #1a1a1a; }
+    .ph-e { background: #202020; }
+    .ph-f { background: #181818; }
+    .ph-g { background: #2a2a28; }
+
+    /* ── HIDDEN (filter) ── */
+    .project-item.hidden { display: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--canvas);
+      border-top: 1px solid var(--hairline);
+      padding: 100px 64px 56px;
+    }
+
+    .footer-cta {
+      font-size: clamp(48px, 7vw, 96px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      margin-bottom: 80px;
+    }
+    .footer-cta em { font-style: normal; color: var(--accent); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid var(--hairline);
+      padding-top: 28px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 12px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .footer-links a:hover { opacity: 1; }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      header { padding: 0 24px; }
+      .works-intro { padding: 40px 24px 28px; flex-direction: column; gap: 20px; align-items: flex-start; }
+      .filters { flex-wrap: wrap; gap: 0; }
+      .project-meta { padding: 36px 24px 36px 24px; }
+      .project-title { font-size: 28px; }
+      footer { padding: 64px 24px 40px; }
+      .footer-bottom { flex-direction: column; gap: 20px; align-items: flex-start; }
+    }
+    @media (max-width: 700px) {
+      .project-inner {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .project-meta {
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+        order: 2;
+      }
+      .project-images {
+        order: 1;
+        height: 240px;
+      }
+      .project-title { font-size: 24px; }
+    }
+  </style>
+  <link rel="stylesheet" href="/anim.css?v=16">
+</head>
+<body>
+
+  <header>
+    <a class="logo-link" href="/en/">
+      <img src="/images/logo.svg" alt="Juri Dabiankov Studio">
+    </a>
+    <nav>
+      <a href="/en/#services">Services</a>
+      <a href="/en/work.html" class="active">Work</a>
+      <a href="/cinema.html">Cinema</a>
+      <a href="/en/contact.html">Contact</a>
+      <a href="/works.html" hreflang="it" lang="it" title="Italiano">IT</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="works-intro">
+      <h1 class="works-label">Selected work</h1>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="cinema">Cinema</button>
+        <button class="filter-btn" data-filter="eventi">Events</button>
+        <button class="filter-btn" data-filter="brand-identity">Brand Identity</button>
+        <button class="filter-btn" data-filter="packaging">Packaging</button>
+        <button class="filter-btn" data-filter="web-design">Web Design</button>
+        <button class="filter-btn" data-filter="logo-identita">Logo</button>
+        <button class="filter-btn" data-filter="print">Print</button>
+        <button class="filter-btn" data-filter="app-ui">App & UI</button>
+      </div>
+    </div>
+
+    <p class="nota-lingua">Project pages open in Italian; the images speak for themselves.</p>
+
+    <div id="projectsList">
+
+      <!-- Cinema — Vera Cortometraggio -->
+      <a class="project-item" data-category="cinema" href="/works/vera.html" data-anim>
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">01</span>
+            <h2 class="project-title">Vera<br><em>Key Art</em></h2>
+            <p class="project-did">Key art, logotype and titles for a short film</p>
+            <span class="project-year">2025</span>
+            <div class="project-tags"><span class="tag">Key art</span><span class="tag">Titles</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/cinema/vera/citta-04.webp" alt="Vera Key Art" loading="lazy"></div><div class="img-wrap"><img src="/projects/cinema/vera/poster-a-r.webp" alt="Vera Key Art" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Cinema — Murder Inc. -->
+      <a class="project-item" data-category="cinema" href="/works/murder-inc.html" data-anim>
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">02</span>
+            <h2 class="project-title">Murder<br><em>Inc.</em></h2>
+            <p class="project-did">Logotype, poster and pitch deck for a crime web series</p>
+            <span class="project-year">2020</span>
+            <div class="project-tags"><span class="tag">Pitch</span><span class="tag">Poster</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/cinema/murder-inc/tavola-01.webp" alt="Murder Inc." loading="lazy"></div><div class="img-wrap"><img src="/projects/posters/images/Murder_INC_04.jpg" alt="Murder Inc." loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Cinema — Un Gioco da Grandi -->
+      <a class="project-item" data-category="cinema" href="/works/massimo-ferrero.html" data-anim>
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">03</span>
+            <h2 class="project-title">Un Gioco<br><em>da Grandi</em></h2>
+            <p class="project-did">Illustrated pitch for a family film, for Massimo Ferrero</p>
+            <span class="project-year">2023</span>
+            <div class="project-tags"><span class="tag">Pitch</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/cinema/massimo-ferrero/gioco-02.webp" alt="Un Gioco da Grandi" loading="lazy"></div><div class="img-wrap"><img src="/projects/cinema/massimo-ferrero/brochure-02.webp" alt="Un Gioco da Grandi" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Cinema — Locandine Cinema -->
+      <a class="project-item" data-category="cinema" href="/works/locandine-cinema.html" data-anim>
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">04</span>
+            <h2 class="project-title">Film<br><em>Posters</em></h2>
+            <p class="project-did">Film key art and posters</p>
+            <span class="project-year">2014 — 2019</span>
+            <div class="project-tags"><span class="tag">Key art</span><span class="tag">Posters</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/cinema/locandine/il-lato-oscuro.webp" alt="Film Posters" loading="lazy"></div><div class="img-wrap"><img src="/projects/posters/images/forse%20sono%20io%202_02.jpg" alt="Film Posters" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 01 — IPC Italia Polo Challenge -->
+      <a class="project-item" data-category="eventi" href="/works/ipc-italia.html" data-anim>
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">05</span>
+            <h2 class="project-title">IPC Italia<br><em>Polo Challenge</em></h2>
+            <p class="project-did">Identity, billboards, stands and signage for the international polo tournament</p>
+            <span class="project-year">2021</span>
+            <div class="project-tags"><span class="tag">Events</span><span class="tag">Brand Identity</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/eventi/ipc/images/01.jpg" alt="IPC Italia Polo Challenge" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/eventi/ipc/images/02.jpg" alt="IPC Italia Polo Challenge" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/eventi/ipc/images/03.jpg" alt="IPC Italia Polo Challenge" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 02 — Centro Ippico Punta Ala -->
+      <a class="project-item" data-category="eventi" href="/works/polo-club.html" data-anim data-delay="1">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">06</span>
+            <h2 class="project-title">Centro Ippico<br><em>Punta Ala</em></h2>
+            <p class="project-did">Club identity, tournament posters and invitations in Tuscany</p>
+            <span class="project-year">2022</span>
+            <div class="project-tags"><span class="tag">Events</span><span class="tag">Identity</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/centro-ippico-punta-ala/images/01.jpg" alt="Centro Ippico Punta Ala" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/centro-ippico-punta-ala/images/05.jpg" alt="Centro Ippico Punta Ala" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/centro-ippico-punta-ala/images/10.jpg" alt="Centro Ippico Punta Ala" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 03 — Altaroma -->
+      <a class="project-item" data-category="eventi" href="/works/altaroma.html" data-anim data-delay="2">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">07</span>
+            <h2 class="project-title"><em>Altaroma</em></h2>
+            <p class="project-did">Visual identity and materials for Rome's fashion week</p>
+            <span class="project-year">2020</span>
+            <div class="project-tags"><span class="tag">Events</span><span class="tag">Fashion</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/eventi/altaroma/images/01.webp" alt="Altaroma" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/eventi/altaroma/images/02.webp" alt="Altaroma" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/eventi/altaroma/images/03.jpg" alt="Altaroma" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 04 — ECIMC -->
+      <a class="project-item" data-category="eventi" href="/works/ecimc.html" data-anim data-delay="3">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">08</span>
+            <h2 class="project-title"><em>ECIMC</em></h2>
+            <p class="project-did">Campaign and merchandising: identity, T-shirts and print materials</p>
+            <span class="project-year">2026</span>
+            <div class="project-tags"><span class="tag">Events</span><span class="tag">Print</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/eventi/ecimc/header/slide-01.jpg" alt="ECIMC" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/eventi/ecimc/images/ECIMC_Tshirt_base_2026_A.jpg" alt="ECIMC" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/eventi/ecimc/images/ECIMC_Tshirt_base_2026_B.jpg" alt="ECIMC" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 05 — Scrubols Brand -->
+      <a class="project-item" data-category="brand-identity" href="/works/scrubols.html" data-anim data-delay="4">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">09</span>
+            <h2 class="project-title"><em>Scrubols</em></h2>
+            <p class="project-did">Logo, packaging, photography and campaigns for a body scrub brand</p>
+            <span class="project-year">2022</span>
+            <div class="project-tags"><span class="tag">Brand Identity</span><span class="tag">Packaging</span><span class="tag">Web</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/brand-identity/scrubols/images/01.jpg" alt="Scrubols" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/brand-identity/scrubols/images/06.jpg" alt="Scrubols" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/brand-identity/scrubols/images/12.jpg" alt="Scrubols" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 06 — Fullwall -->
+      <a class="project-item" data-category="brand-identity" href="/works/fullwall.html" data-anim data-delay="5">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">10</span>
+            <h2 class="project-title"><em>Fullwall</em></h2>
+            <p class="project-did">Pattern design for wall coverings: botanical, art deco and folk collections</p>
+            <span class="project-year">2020</span>
+            <div class="project-tags"><span class="tag">Brand Identity</span><span class="tag">Web</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/brand-identity/fullwall/header/slide-01.jpg" alt="Fullwall" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/brand-identity/fullwall/images/01.jpg" alt="Fullwall" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/brand-identity/fullwall/images/02.jpg" alt="Fullwall" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 07 — ADV Campagne -->
+      <a class="project-item" data-category="brand-identity" href="/works/adv-c.html" data-anim data-delay="6">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">11</span>
+            <h2 class="project-title">ADV<br><em>Campaigns</em></h2>
+            <p class="project-did">Campaigns for Bepanthen, Schweppes and Coca-Cola</p>
+            <span class="project-year">2020 — 2024</span>
+            <div class="project-tags"><span class="tag">Advertising</span><span class="tag">Art Direction</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/brand-identity/ADV/images/02_Bepanthen.jpg" alt="ADV Campaigns" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/brand-identity/ADV/images/16_MiraLAX.jpg" alt="ADV Campaigns" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/brand-identity/ADV/images/20_Schweppes.png" alt="ADV Campaigns" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a class="project-item" data-category="brand-identity" href="/works/sampdoria.html" data-anim data-delay="6">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">12</span>
+            <h2 class="project-title">Sampdoria<br><em>Season Tickets</em></h2>
+            <p class="project-did">2017/18 season ticket campaign</p>
+            <span class="project-year">2017</span>
+            <div class="project-tags"><span class="tag">Campaign</span><span class="tag">Social</span><span class="tag">Storyboard</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/sampdoria/poster-01.webp" alt="Sampdoria Season Tickets" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/sampdoria/donne-02.webp" alt="Sampdoria Season Tickets" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/sampdoria/storyboard-maxischermo.webp" alt="Sampdoria Season Tickets" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 08 — BloomValley -->
+      <a class="project-item" data-category="brand-identity" href="/works/bloom-valley.html" data-anim data-delay="7">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">13</span>
+            <h2 class="project-title"><em>BloomValley</em></h2>
+            <p class="project-did">Brand and packs for a supplement line</p>
+            <span class="project-year">2024</span>
+            <div class="project-tags"><span class="tag">Brand Identity</span><span class="tag">Packaging</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/brand-identity/bloom-valley/header/slide-01.jpg" alt="BloomValley" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/brand-identity/bloom-valley/images/01.jpg" alt="BloomValley" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/brand-identity/bloom-valley/images/A+_BloomValley_CardoMariano_NEW_A_01.jpg" alt="BloomValley" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 09 — Packstyle -->
+      <a class="project-item" data-category="packaging" href="/works/packstyle.html" data-anim data-delay="8">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">14</span>
+            <h2 class="project-title">Packstyle<br><em>Layout Studio</em></h2>
+            <p class="project-did">Over 50 packs for food, healthcare, beauty and premium</p>
+            <span class="project-year">2022</span>
+            <div class="project-tags"><span class="tag">Packaging</span><span class="tag">Identity</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/packstyle/header/44.webp" alt="Packstyle Layout Studio" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/packstyle/images/16.webp" alt="Packstyle Layout Studio" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/packstyle/images/20.jpg" alt="Packstyle Layout Studio" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 10 — Balance Nutrition -->
+      <a class="project-item" data-category="brand-identity" href="/works/balance.html" data-anim data-delay="9">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">15</span>
+            <h2 class="project-title">Balance<br><em>Nutrition</em></h2>
+            <p class="project-did">Supplement brand built from scratch, from strategy to e-commerce</p>
+            <span class="project-year">2022</span>
+            <div class="project-tags"><span class="tag">Brand Identity</span><span class="tag">Packaging</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/packaging/balance-amazon/images/mockup_01.jpg" alt="Balance Nutrition" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/packaging/balance-amazon/images/brand_A.jpg" alt="Balance Nutrition" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/packaging/balance-amazon/images/mockup_02.jpg" alt="Balance Nutrition" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 13 — CIP Web -->
+      <a class="project-item" data-category="web-design" href="/works/cip.html" data-anim data-delay="12">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">16</span>
+            <h2 class="project-title">Centro Ippico<br><em>Punta Ala Web</em></h2>
+            <p class="project-did">Website for the riding and polo club</p>
+            <span class="project-year">2022</span>
+            <div class="project-tags"><span class="tag">Web Design</span><span class="tag">Website</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/web-design/cip/header/hero.jpg" alt="Centro Ippico Punta Ala Web" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/web-design/cip/images/desktop.webp" alt="Centro Ippico Punta Ala Web" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/web-design/cip/header/hero.jpg" alt="Centro Ippico Punta Ala Web" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 15 — Azienda Vittori -->
+      <a class="project-item" data-category="web-design" href="/works/azienda-vittori.html" data-anim data-delay="14">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">17</span>
+            <h2 class="project-title">Azienda<br><em>Vittori</em></h2>
+            <p class="project-did">Website for a historic farm estate in Umbria</p>
+            <span class="project-year">2020</span>
+            <div class="project-tags"><span class="tag">Web Design</span><span class="tag">Website</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/web-design/azienda-vittori/header/hero.jpg" alt="Azienda Vittori" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/web-design/azienda-vittori/images/924036da-8f13-43cb-91c5-dd86dfdfe327_rw_1920.webp" alt="Azienda Vittori" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/web-design/azienda-vittori/header/hero.jpg" alt="Azienda Vittori" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 16 — Karma Punk -->
+      <a class="project-item" data-category="web-design" href="/works/karma-punk.html" data-anim data-delay="15">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">18</span>
+            <h2 class="project-title">Karma<br><em>Punk</em></h2>
+            <p class="project-did">Website for an independent music label</p>
+            <span class="project-year">2023</span>
+            <div class="project-tags"><span class="tag">Web Design</span><span class="tag">Website</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/web-design/karma-punk/header/Hero.jpg" alt="Karma Punk" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/web-design/karma-punk/images/mobile.webp" alt="Karma Punk" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/web-design/karma-punk/header/Hero.jpg" alt="Karma Punk" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Cento Architetti -->
+      <a class="project-item" data-category="web-design" href="/works/cento-architetti.html" data-anim data-delay="16">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">19</span>
+            <h2 class="project-title">Cento<br><em>Architetti</em></h2>
+            <p class="project-did">Website for an architecture studio</p>
+            <span class="project-year">2022</span>
+            <div class="project-tags"><span class="tag">Web Design</span><span class="tag">Website</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/web-design/cento-architetti/header/hero.jpg" alt="Cento Architetti" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/web-design/cento-architetti/images/desktop.webp" alt="Cento Architetti" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/web-design/cento-architetti/header/hero.jpg" alt="Cento Architetti" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 18 — ECIMC Website -->
+      <a class="project-item" data-category="web-design" href="/works/ecimc-web.html" data-anim data-delay="17">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">20</span>
+            <h2 class="project-title">Every Child<br><em>Is My Child</em></h2>
+            <p class="project-did">Website for the nonprofit association</p>
+            <span class="project-year">2023</span>
+            <div class="project-tags"><span class="tag">Web Design</span><span class="tag">Nonprofit</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/web-design/ecimc/hero.jpg" alt="Every Child Is My Child" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/web-design/ecimc/mobile.webp" alt="Every Child Is My Child" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/web-design/ecimc/hero.jpg" alt="Every Child Is My Child" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Centro Ippico Social -->
+      
+
+      <!-- 19 — Scrubols Social -->
+      
+
+      <!-- 18 — Logotypes -->
+      <a class="project-item" data-category="logo-identita" href="/works/logotypes.html" data-anim data-delay="17">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">23</span>
+            <h2 class="project-title"><em>Logotypes</em></h2>
+            <p class="project-did">A collection of marks from different sectors</p>
+            <span class="project-year">2019 — 2023</span>
+            <div class="project-tags"><span class="tag">Logo</span><span class="tag">Identity</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/logotypes/header/slide-01.png" alt="Logotypes" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/logotypes/images/04.jpg" alt="Logotypes" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/logotypes/images/07.jpg" alt="Logotypes" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Posters -->
+      <a class="project-item" data-category="print" href="/works/posters.html" data-anim data-delay="19">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">24</span>
+            <h2 class="project-title">Posters<br><em>Editorial</em></h2>
+            <p class="project-did">Posters for music, sport and theatre</p>
+            <span class="project-year">2014 — 2024</span>
+            <div class="project-tags"><span class="tag">Print</span><span class="tag">Editorial</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/posters/header/slide-01.jpg" alt="Posters Editorial" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/posters/images/LOCANDINA-ALCAZAR-shorty_J.jpg" alt="Posters Editorial" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/posters/images/Memories_1.jpg" alt="Posters Editorial" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 19 — Safari d'Arte -->
+      <a class="project-item" data-category="app-ui" href="/works/safari-arte.html" data-anim data-delay="18">
+        <div class="project-inner">
+          <div class="project-meta">
+            <span class="project-num">25</span>
+            <h2 class="project-title">Safari<br><em>d'Arte</em></h2>
+            <p class="project-did">App design for discovering contemporary art in Italy</p>
+            <span class="project-year">2024</span>
+            <div class="project-tags"><span class="tag">App</span><span class="tag">UI Design</span></div>
+            <span class="view-link">View project</span>
+          </div>
+          <div class="project-images">
+            <div class="img-strip">
+              <div class="img-wrap"><img src="/projects/app-ui/safari-arte/header/SanPietro.jpg" alt="Safari d'Arte" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/app-ui/safari-arte/images/Safari-d-arte-web-960x576.jpg" alt="Safari d'Arte" loading="lazy"></div>
+              <div class="img-wrap"><img src="/projects/app-ui/safari-arte/images/312e048337aba22c91377733_rw_1200.webp" alt="Safari d'Arte" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+    </div><!-- /projectsList -->
+  </main>
+
+  <footer>
+    <div class="footer-cta" data-anim="line">
+      <span>LET'S MAKE<br><em>YOUR</em> BRAND<br>SHINE.</span>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-links">
+        <a href="https://www.behance.net/juridabiankov" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.linkedin.com/in/juri-dabiankov-51998220/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/juridabiankov" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <span class="footer-copy">© 2026 Juri Dabiankov Studio · VAT IT11157941003 — All rights reserved</span>
+    </div>
+  </footer>
+
+  <script>
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.project-item');
+
+    function applyFilter(f) {
+      filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+      let n = 1;
+      items.forEach(item => {
+        const match = f === 'all' || item.dataset.category === f;
+        item.classList.toggle('hidden', !match);
+        if (match) item.querySelector('.project-num').textContent = String(n++).padStart(2, '0');
+      });
+      requestAnimationFrame(() => {
+        items.forEach(item => {
+          if (!item.classList.contains('hidden') && !item.classList.contains('in')) {
+            item.classList.add('in');
+          }
+        });
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+    });
+
+    const urlFilter = new URLSearchParams(window.location.search).get('filter');
+    const saved = sessionStorage.getItem('worksFilter');
+    if (urlFilter) { applyFilter(urlFilter); }
+    else if (saved) { applyFilter(saved); sessionStorage.removeItem('worksFilter'); }
+  </script>
+
+  <script src="/anim.js?v=23" defer></script>
+</body>
+</html>

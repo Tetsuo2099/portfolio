@@ -29,7 +29,7 @@
       --surface: #1b1b1b;
       --hairline: #2a2a2a;
       --ink: #ffffff;
-      --muted: #78786e;
+      --muted: #9a9a90;
       --accent: #c4b49c;
       --g: 64px;
       --sidebar: 300px;
@@ -49,7 +49,7 @@
     }
     .logo-link img { height: 32px; filter: invert(1); }
     nav { display: flex; align-items: center; gap: 32px; }
-    nav a { font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,.38); transition: color .2s; }
+    nav a { font-size: 12px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,.62); transition: color .2s; }
     nav a:hover { color: var(--ink); }
     .back { color: rgba(255,255,255,.5) !important; display: flex; align-items: center; gap: 7px; }
     .back::before { content: '←'; font-size: 12px; }
@@ -62,7 +62,7 @@
       background: linear-gradient(to top, rgba(17,17,17,1) 0%, rgba(17,17,17,.6) 45%, transparent 72%);
     }
     .hero-text { position: absolute; inset: auto 48px 64px; }
-    .hero-eyebrow { font-size: 9px; letter-spacing: .28em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+    .hero-eyebrow { font-size: 12px; letter-spacing: .17em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
     .hero-h {
       font-size: clamp(80px, 14vw, 200px);
       font-weight: 800; line-height: .82; letter-spacing: -.05em;
@@ -89,31 +89,31 @@
     }
     .sidebar::-webkit-scrollbar { display: none; }
 
-    .sb-tag { font-size: 8px; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .sb-tag { font-size: 12px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
     .sb-title { font-size: 20px; font-weight: 800; letter-spacing: -.03em; text-transform: uppercase; line-height: .88; }
     .sb-title em { font-style: normal; color: var(--accent); }
 
     .sb-rule { height: 1px; background: var(--hairline); margin: 24px 0; }
 
     .sb-meta { display: flex; flex-direction: column; gap: 14px; }
-    .sb-meta-item .k { font-size: 8px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+    .sb-meta-item .k { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
     .sb-meta-item .v { font-size: 12px; font-weight: 500; line-height: 1.6; }
 
     .sb-brief {
       margin-top: 20px;
       font-size: 12px; font-weight: 300; line-height: 1.85;
-      color: rgba(255,255,255,.42);
+      color: rgba(255,255,255,.62);
     }
     .sb-brief em { font-style: normal; color: rgba(255,255,255,.72); }
 
     /* NAV CLIENTI */
     .sb-clients { margin-top: auto; padding-top: 20px; }
-    .sb-clients-label { font-size: 8px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .sb-clients-label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
     .sb-client-link {
       display: flex; align-items: center; gap: 14px;
       padding: 11px 0;
       border-top: 1px solid var(--hairline);
-      text-decoration: none; color: rgba(255,255,255,.28);
+      text-decoration: none; color: rgba(255,255,255,.62);
       transition: color .25s;
     }
     .sb-client-link:hover { color: rgba(255,255,255,.65); }
@@ -124,8 +124,8 @@
       transition: background .25s;
     }
     .sb-client-link.active .cl-dot { background: var(--accent); border-color: var(--accent); }
-    .cl-name { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-    .cl-type { font-size: 9px; color: var(--muted); margin-top: 1px; line-height: 1.3; }
+    .cl-name { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+    .cl-type { font-size: 12px; color: var(--muted); margin-top: 1px; line-height: 1.3; }
 
     /* ── SCROLL COLUMN ── */
     .scroll-col { min-height: 100vh; }
@@ -146,7 +146,7 @@
     }
     .client-name em { font-style: normal; color: var(--accent); }
     .client-info { text-align: right; flex-shrink: 0; margin-left: 24px; }
-    .client-info .ci-type { font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .client-info .ci-type { font-size: 12px; letter-spacing: .11em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
     .client-info .ci-year { font-size: 12px; font-weight: 500; }
 
     /* Immagini */
@@ -166,7 +166,7 @@
     /* Caption sotto blocco */
     .img-caption {
       padding: 14px 48px;
-      font-size: 9px; letter-spacing: .16em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: .10em; text-transform: uppercase;
       color: var(--muted);
       border-bottom: 1px solid var(--hairline);
     }
@@ -179,7 +179,7 @@
       transition: background .3s;
     }
     .next:hover { background: var(--hairline); }
-    .next-lbl { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 14px; }
+    .next-lbl { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 14px; }
     .next-t { font-size: clamp(28px,4vw,60px); font-weight: 800; letter-spacing: -.04em; text-transform: uppercase; line-height: .88; }
     .next-t em { font-style: normal; color: var(--accent); }
     .arr { font-size: 28px; color: var(--muted); transition: transform .3s, color .3s; }
@@ -189,9 +189,9 @@
       padding: 32px 48px; border-top: 1px solid var(--hairline);
       display: flex; justify-content: space-between; align-items: center;
     }
-    footer a { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--muted); margin-right: 24px; transition: color .2s; }
+    footer a { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--muted); margin-right: 24px; transition: color .2s; }
     footer a:hover { color: var(--ink); }
-    .fc { font-size: 9px; color: var(--muted); }
+    .fc { font-size: 12px; color: var(--muted); }
 
     /* ── MOBILE ── */
     @media (max-width: 860px) { :root { --sidebar: 240px; } }
@@ -210,7 +210,7 @@
       header { padding: 0 24px; }
     }
   </style>
-  <link rel="stylesheet" href="../anim.css?v=15">
+  <link rel="stylesheet" href="../anim.css?v=16">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -242,7 +242,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Works",
+          "name": "Lavori",
           "item": "https://juridabiankov.com/works.html"
         },
         {
@@ -262,7 +262,7 @@
   <header>
     <a class="logo-link" href="../index.html"><img src="../images/logo.svg" alt="Juri Dabiankov Studio"></a>
     <nav>
-      <a class="back" href="../works.html">Works</a><a href="../cinema.html">Cinema</a>
+      <a class="back" href="../works.html">Lavori</a><a href="../cinema.html">Cinema</a>
       <a href="../services.html">Servizi</a>
       <a href="../about.html">Studio</a>
       <a href="../contact.html">Contatti</a>
@@ -527,6 +527,6 @@
     }, { rootMargin: '-30% 0px -60% 0px' });
     sections.forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
   </script>
-  <script src="../anim.js?v=22" defer></script>
+  <script src="../anim.js?v=23" defer></script>
 </body>
 </html>

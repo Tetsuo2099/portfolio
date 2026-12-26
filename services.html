@@ -30,7 +30,7 @@
       --surface:  #1b1b1b;
       --hairline: #2a2a2a;
       --ink:      #ffffff;
-      --muted:    #78786e;
+      --muted:    #9a9a90;
       --accent:   #c4b49c;
       --sans: 'Inter', -apple-system, Helvetica, sans-serif;
     }
@@ -63,7 +63,7 @@
     .logo-link img { height: 40px; width: auto; display: block; filter: invert(1); }
     nav { display: flex; align-items: center; gap: 40px; }
     nav a {
-      font-size: 11px; font-weight: 500; letter-spacing: 0.13em;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.10em;
       text-transform: uppercase; text-decoration: none;
       color: var(--ink); opacity: 0.5; transition: opacity 0.2s;
     }
@@ -82,7 +82,7 @@
       pointer-events: none;
     }
     .hero-label {
-      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
       color: var(--muted); margin-bottom: 28px; position: relative;
     }
     .hero-headline {
@@ -102,7 +102,7 @@
     .scorri-canvas { display: none; }
     .tappe { position: relative; }
     .hero-headline a { color: inherit; text-decoration: none; }
-    .tappa-num { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+    .tappa-num { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
     .tappa-testo { max-width: 340px; margin-top: 28px; }
     .tappa-testo p { font-size: 14px; line-height: 1.7; color: var(--muted); margin-bottom: 16px; }
     .scorri-servizi:not(.attivo) .tappa + .tappa { margin-top: 96px; }
@@ -171,7 +171,7 @@
       display: flex; align-items: baseline; justify-content: space-between;
     }
     .section-label {
-      font-size: 10px; letter-spacing: 0.18em;
+      font-size: 12px; letter-spacing: 0.12em;
       text-transform: uppercase; color: var(--muted);
     }
 
@@ -234,13 +234,13 @@
       transform: translate(-50%, -50%) scale(1);
     }
     #svc-cursor-lbl {
-      font-size: 8px; letter-spacing: 0.22em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
       color: var(--accent); font-weight: 500; font-family: var(--sans);
     }
     @media (hover: none) { #svc-cursor { display: none; } }
 
     .service-num {
-      font-size: 11px; color: var(--muted); letter-spacing: 0.1em;
+      font-size: 12px; color: var(--muted); letter-spacing: 0.07em;
       font-weight: 400; padding-top: 6px;
       transition: color 0.3s;
     }
@@ -258,7 +258,7 @@
     }
     .service-link {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase;
       text-decoration: none; color: var(--accent);
       border-bottom: 1px solid var(--accent); padding-bottom: 2px;
       width: fit-content; transition: opacity 0.2s, gap 0.3s;
@@ -305,7 +305,7 @@
     .secondary-item:nth-child(3),
     .secondary-item:nth-child(4) { border-bottom: none; }
 
-    .secondary-num { font-size: 10px; letter-spacing: 0.14em; color: var(--muted); transition: color 0.3s; }
+    .secondary-num { font-size: 12px; letter-spacing: 0.09em; color: var(--muted); transition: color 0.3s; }
     .secondary-name {
       font-size: clamp(22px, 2.5vw, 34px); font-weight: 800;
       letter-spacing: -0.025em; text-transform: uppercase; line-height: 1.0;
@@ -314,7 +314,7 @@
     .secondary-desc { font-size: 13px; color: var(--muted); line-height: 1.7; transition: color 0.3s; }
     .secondary-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
     .tag {
-      font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
       padding: 4px 10px; border: 1px solid var(--hairline); color: var(--muted);
       transition: border-color 0.25s, color 0.25s, background 0.25s;
     }
@@ -370,11 +370,11 @@
     }
     .footer-links { display: flex; flex-direction: column; gap: 10px; }
     .footer-links a {
-      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase;
       text-decoration: none; color: var(--ink); opacity: 0.4; transition: opacity 0.2s;
     }
     .footer-links a:hover { opacity: 1; }
-    .footer-copy { font-size: 10px; color: var(--muted); letter-spacing: 0.08em; }
+    .footer-copy { font-size: 12px; color: var(--muted); letter-spacing: 0.05em; }
 
     @media (max-width: 900px) {
       header { padding: 0 24px; }
@@ -402,12 +402,12 @@
       .secondary-item:nth-child(3) { border-bottom: 1px solid var(--hairline); }
     }
     .agenzia-band { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 40px 64px; border-top: 1px solid var(--hairline); }
-    .agenzia-band a { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--accent); transition: opacity .2s; }
+    .agenzia-band a { font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; text-decoration: none; color: var(--accent); transition: opacity .2s; }
     .agenzia-band a::after { content: ' →'; }
     .agenzia-band a:hover { opacity: .65; }
     @media (max-width: 900px) { .agenzia-band { padding: 32px 24px; } }
   </style>
-  <link rel="stylesheet" href="anim.css?v=15">
+  <link rel="stylesheet" href="anim.css?v=16">
   <!-- Servizi a scroll: finché la sequenza 3D non è pronta, le parole restano nascoste (niente lampo della versione di riserva).
        Senza WebGL, con "riduci movimento" o se dopo 8 s non è partita, il testo normale resta visibile. -->
   <script>(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||!document.createElement('canvas').getContext('webgl2'))return;d.classList.add('servizi-attesa');setTimeout(function(){var s=document.querySelector('.scorri-servizi');if(!s||!s.classList.contains('attivo'))d.classList.remove('servizi-attesa');},8000);}catch(e){}})();</script>
@@ -420,7 +420,7 @@
       <img src="images/logo.svg" alt="Juri Dabiankov Studio">
     </a>
     <nav>
-      <a href="works.html">Works</a>
+      <a href="works.html">Lavori</a>
       <a href="cinema.html">Cinema</a>
       <a href="services.html" class="active">Servizi</a>
       <a href="about.html">Studio</a>
@@ -694,7 +694,7 @@
       });
     }
   </script>
-  <script src="anim.js?v=22" defer></script>
+  <script src="anim.js?v=23" defer></script>
   <script type="module" src="fx/parole.js?v=3"></script>
   <script type="module" src="fx/servizi-scroll.js?v=19"></script>
 </body>

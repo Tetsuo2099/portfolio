@@ -10,6 +10,9 @@
   <meta property="og:description" content="Raccontaci il tuo progetto. Risposta entro 24 ore.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://juridabiankov.com/images/og-cover.jpg">
+  <link rel="alternate" hreflang="it" href="https://juridabiankov.com/contact.html">
+  <link rel="alternate" hreflang="en" href="https://juridabiankov.com/en/contact.html">
+  <link rel="alternate" hreflang="x-default" href="https://juridabiankov.com/contact.html">
   <link rel="canonical" href="https://juridabiankov.com/contact.html">
   <meta property="og:url" content="https://juridabiankov.com/contact.html">
   <meta property="og:site_name" content="Juri Dabiankov Studio">
@@ -30,7 +33,7 @@
       --surface:  #1b1b1b;
       --hairline: #2a2a2a;
       --ink:      #ffffff;
-      --muted:    #78786e;
+      --muted:    #9a9a90;
       --accent:   #c4b49c;
       --sans: 'Inter', -apple-system, Helvetica, sans-serif;
     }
@@ -57,7 +60,7 @@
     .logo-link img { height: 40px; width: auto; filter: invert(1); }
     nav { display: flex; align-items: center; gap: 40px; }
     nav a {
-      font-size: 11px; font-weight: 500; letter-spacing: 0.13em;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.10em;
       text-transform: uppercase; text-decoration: none;
       color: var(--ink); opacity: 0.5; transition: opacity 0.2s;
     }
@@ -74,12 +77,11 @@
       padding: 80px 72px 80px 64px;
       display: flex; flex-direction: column; justify-content: space-between;
       border-right: 1px solid var(--hairline);
-      position: sticky; top: 64px; height: calc(100vh - 64px);
-      overflow: hidden;
+      min-height: calc(100vh - 64px);
     }
 
     .page-eyebrow {
-      font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
       color: var(--muted); margin-bottom: 44px;
     }
 
@@ -95,7 +97,7 @@
     }
 
     /* ── DIRECT LINKS ── */
-    .direct-links { display: flex; flex-direction: column; }
+    .direct-links { display: flex; flex-direction: column; margin-top: 48px; }
     .direct-link {
       display: flex; align-items: center; justify-content: space-between;
       padding: 18px 0; border-top: 1px solid var(--hairline);
@@ -104,7 +106,7 @@
     }
     .direct-link:last-child { border-bottom: 1px solid var(--hairline); }
     .direct-link:hover { opacity: 0.45; }
-    .direct-link-label { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .direct-link-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
     .direct-link-value { font-size: 12px; font-weight: 600; }
     .direct-link-arrow { font-size: 14px; color: var(--muted); transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); }
     .direct-link:hover .direct-link-arrow { transform: translate(4px, -4px); color: var(--accent); }
@@ -114,25 +116,25 @@
     .rapido {
       display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 24px;
       border: 1px solid var(--hairline); border-radius: 999px; color: var(--ink); text-decoration: none;
-      font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
       transition: background 0.25s, color 0.25s, border-color 0.25s;
     }
     .rapido svg { width: 18px; height: 18px; flex-shrink: 0; }
     .rapido.wa { background: var(--accent); border-color: var(--accent); color: var(--canvas); }
     .rapido.wa:hover { background: var(--ink); border-color: var(--ink); }
     .rapido:not(.wa):hover { border-color: var(--accent); color: var(--accent); }
-    .rapido small { font-size: 11px; font-weight: 400; letter-spacing: 0.04em; text-transform: none; opacity: 0.7; }
+    .rapido small { font-size: 12px; font-weight: 400; letter-spacing: 0.04em; text-transform: none; opacity: 0.7; }
     @media (max-width: 600px) { .rapido { flex: 1 1 100%; justify-content: center; } }
 
     /* ── RIGHT ── */
     .right {
       background: var(--surface);
       padding: 80px 64px 80px 72px;
-      display: flex; flex-direction: column; justify-content: center;
+      display: flex; flex-direction: column; justify-content: flex-start;
     }
 
     .form-eyebrow {
-      font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
       color: var(--muted); margin-bottom: 52px;
     }
 
@@ -141,7 +143,7 @@
     .field { display: flex; flex-direction: column; gap: 10px; position: relative; }
 
     label {
-      font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
       color: var(--muted); transition: color 0.2s;
     }
     .field:focus-within label { color: var(--accent); }
@@ -163,14 +165,14 @@
     .field:focus-within::after { width: 100%; }
     .field-select::after { display: none; }
 
-    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.15); }
-    select { cursor: pointer; color: rgba(255,255,255,0.2); }
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,.5); }
+    select { cursor: pointer; color: rgba(255,255,255,.62); }
     select.filled { color: var(--ink); }
     select option { background: var(--surface); color: var(--ink); }
 
     .sel-arrow {
       position: absolute; right: 0; bottom: 13px;
-      font-size: 11px; color: var(--muted);
+      font-size: 12px; color: var(--muted);
       pointer-events: none; transition: transform 0.3s;
     }
     .field-select:focus-within .sel-arrow { transform: rotate(180deg); }
@@ -181,13 +183,13 @@
     .form-footer {
       display: flex; align-items: center; justify-content: space-between; padding-top: 8px;
     }
-    .form-note { font-size: 10px; color: rgba(255,255,255,0.25); line-height: 1.7; }
+    .form-note { font-size: 12px; color: rgba(255,255,255,.62); line-height: 1.7; }
 
     .btn-submit {
       display: inline-flex; align-items: center; gap: 14px;
       background: var(--accent); color: #111111;
       border: none; font-family: var(--sans);
-      font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
       text-transform: uppercase; padding: 20px 40px;
       cursor: pointer; position: relative; overflow: hidden;
       transition: opacity 0.2s;
@@ -196,24 +198,51 @@
     .btn-submit span { position: relative; z-index: 1; }
     .btn-submit:active { transform: scale(0.97); }
 
+    .form-note a, .form-ko a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
+    .form-note a:hover, .form-ko a:hover { color: var(--accent); }
+
+    /* ── ERRORI ── */
+    .errore { font-size: 13px; line-height: 1.5; color: #f0a08c; }
+    .errore[hidden], .form-ko[hidden] { display: none; }
+    [aria-invalid="true"] { border-bottom-color: #f0a08c; }
+    .form-ko { border: 1px solid #f0a08c; padding: 20px 24px; font-size: 14px; line-height: 1.7; }
+
+    /* ── ZONA E ORARI ── */
+    .info-studio { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--hairline); }
+    .info-studio div { padding: 40px 64px; }
+    .info-studio div + div { border-left: 1px solid var(--hairline); }
+    .info-studio dt { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+    .info-studio dd { font-size: 15px; line-height: 1.7; }
+
+    /* ── FOOTER ── */
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px 64px; border-top: 1px solid var(--hairline); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px 32px; }
+    .footer-links a { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--ink); }
+    .footer-copy { font-size: 12px; color: var(--muted); }
+
     /* ── SUCCESS ── */
     .form-success { display: none; flex-direction: column; gap: 24px; padding: 40px 0; }
     .form-success.visible { display: flex; }
-    .success-check { font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+    .success-check { font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); }
     .success-title { font-size: clamp(36px, 4vw, 60px); font-weight: 800; letter-spacing: -0.04em; text-transform: uppercase; line-height: 0.95; }
     .success-sub { font-size: 14px; color: var(--muted); line-height: 1.8; }
     .success-back {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
-      text-decoration: none; color: var(--ink); opacity: 0.35; margin-top: 8px; transition: opacity 0.2s;
+      font-size: 12px; letter-spacing: 0.11em; text-transform: uppercase;
+      text-decoration: none; color: var(--ink); opacity: 0.7; margin-top: 8px; transition: opacity 0.2s;
     }
     .success-back:hover { opacity: 1; }
 
     @media (max-width: 960px) {
       header { padding: 0 24px; }
       .page { grid-template-columns: 1fr; }
-      .left { position: static; height: auto; padding: 80px 24px 60px; border-right: none; border-bottom: 1px solid var(--hairline); }
+      .left { min-height: 0; padding: 80px 24px 60px; border-right: none; border-bottom: 1px solid var(--hairline); }
       .right { padding: 60px 24px 80px; }
+      .info-studio { grid-template-columns: 1fr; }
+      .info-studio div { padding: 28px 24px; }
+      .info-studio div + div { border-left: none; border-top: 1px solid var(--hairline); }
+      footer { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
     }
     @media (max-width: 600px) {
       .field-row { grid-template-columns: 1fr; }
@@ -221,7 +250,85 @@
       .btn-submit { width: 100%; justify-content: center; }
     }
   </style>
-  <link rel="stylesheet" href="anim.css?v=15">
+  <link rel="stylesheet" href="anim.css?v=16">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": "https://juridabiankov.com/contact.html#pagina",
+      "url": "https://juridabiankov.com/contact.html",
+      "name": "Contatti — Juri Dabiankov Studio",
+      "inLanguage": "it-IT",
+      "about": {
+        "@id": "https://juridabiankov.com/#studio"
+      },
+      "mainEntity": {
+        "@id": "https://juridabiankov.com/#studio"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://juridabiankov.com/#studio",
+      "name": "Juri Dabiankov Studio",
+      "url": "https://juridabiankov.com/",
+      "telephone": "+39 06 9453 3770",
+      "vatID": "IT11157941003",
+      "image": "https://juridabiankov.com/images/og-cover.jpg",
+      "logo": "https://juridabiankov.com/images/logo.svg",
+      "description": "Agenzia di comunicazione e web con base a Roma: brand identity, siti web, social media, eventi, packaging e campagne.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Roma",
+        "addressCountry": "IT",
+        "addressRegion": "RM"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Roma"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Città metropolitana di Roma"
+        },
+        {
+          "@type": "Country",
+          "name": "Italia"
+        }
+      ],
+      "founder": {
+        "@id": "https://juridabiankov.com/#juri"
+      },
+      "knowsAbout": [
+        "Art Direction",
+        "Brand Identity",
+        "Web Design",
+        "Social Media Marketing",
+        "Comunicazione eventi",
+        "Packaging",
+        "Campagne pubblicitarie"
+      ],
+      "email": "info@juridabiankov.com",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:30",
+          "closes": "18:30"
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 
@@ -230,11 +337,12 @@
       <img src="images/logo.svg" alt="Juri Dabiankov Studio">
     </a>
     <nav>
-      <a href="works.html">Works</a>
+      <a href="works.html">Lavori</a>
       <a href="cinema.html">Cinema</a>
       <a href="services.html">Servizi</a>
       <a href="about.html">Studio</a>
       <a href="contact.html" class="active">Contatti</a>
+      <a href="/en/contact.html" hreflang="en" lang="en" title="English">EN</a>
     </nav>
   </header>
 
@@ -277,7 +385,6 @@
           <span class="direct-link-arrow">↗</span>
         </a>
       </div>
-      <p class="direct-link-label" style="margin-top:28px">Juri Dabiankov Studio · P.IVA 11157941003</p>
     </div>
 
     <div class="right">
@@ -290,21 +397,18 @@
         <div class="field-row">
           <div class="field" data-anim data-delay="1">
             <label for="fname">Nome</label>
-            <input type="text" id="fname" name="fname" placeholder="Mario" required>
+            <input type="text" id="fname" name="fname" placeholder="Mario Rossi" autocomplete="name" required>
+            <p class="errore" id="fname-errore" hidden>Scrivi il tuo nome.</p>
           </div>
           <div class="field" data-anim data-delay="2">
-            <label for="lname">Cognome</label>
-            <input type="text" id="lname" name="lname" placeholder="Rossi" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="mario@studio.it" autocomplete="email" required>
+            <p class="errore" id="email-errore" hidden>Scrivi un indirizzo email valido, per esempio mario@studio.it.</p>
           </div>
-        </div>
-
-        <div class="field" data-anim data-delay="2">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="mario@studio.it" required>
         </div>
 
         <div class="field field-select" data-anim data-delay="3">
-          <label for="service">Servizio</label>
+          <label for="service">Servizio (facoltativo)</label>
           <select id="service" name="service">
             <option value="" disabled selected>Seleziona un servizio</option>
             <option value="eventi">Comunicazione eventi</option>
@@ -320,17 +424,19 @@
         <div class="field" data-anim data-delay="4">
           <label for="message">Messaggio</label>
           <textarea id="message" name="message" placeholder="Descrivi il tuo progetto…" rows="4" required></textarea>
+          <p class="errore" id="message-errore" hidden>Scrivi due righe sul progetto.</p>
         </div>
 
         <div class="form-footer" data-anim data-delay="5">
-          <p class="form-note">Risposta entro 24 ore.<br>Nessuno spam, mai.</p>
+          <p class="form-note">Risposta entro 24 ore.<br>I dati servono solo per risponderti. <a href="/privacy.html">Informativa privacy</a></p>
           <button type="submit" class="btn-submit">
             <span>Invia</span> <span>→</span>
           </button>
         </div>
+        <p class="form-ko" id="formKo" role="alert" hidden></p>
       </form>
 
-      <div class="form-success" id="formSuccess">
+      <div class="form-success" id="formSuccess" role="status" tabindex="-1">
         <span class="success-check">✓ Inviato</span>
         <h2 class="success-title">Messaggio<br>ricevuto.</h2>
         <p class="success-sub">Grazie per averci scritto.<br>Ti risponderemo entro 24 ore.</p>
@@ -340,49 +446,103 @@
 
   </main>
 
+  <dl class="info-studio">
+    <div><dt>Zona</dt><dd>Roma e provincia, Lazio e tutta Italia. Anche clienti all'estero.</dd></div>
+    <div><dt>Orari</dt><dd>Dal lunedì al venerdì,<br>9:30–18:30</dd></div>
+    <div><dt>Incontri</dt><dd>In videochiamata o di persona, a Roma o da voi. Non abbiamo un ufficio aperto al pubblico.</dd></div>
+  </dl>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://www.behance.net/juridabiankov" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.linkedin.com/in/juri-dabiankov-51998220/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/juridabiankov" target="_blank" rel="noopener">Instagram</a>
+      <a href="/privacy.html">Privacy</a>
+    </div>
+    <span class="footer-copy">© 2026 Juri Dabiankov Studio · P.IVA 11157941003 — Tutti i diritti riservati</span>
+  </footer>
+
   <script>
     document.getElementById('service').addEventListener('change', function () {
       this.classList.toggle('filled', this.value !== '');
     });
-    document.getElementById('contactForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var form = this;
-      var valid = true;
-      form.querySelectorAll('[required]').forEach(function (el) {
-        if (!el.value.trim()) {
-          el.style.borderBottomColor = 'rgba(200,80,80,0.5)';
-          valid = false;
-          el.addEventListener('input', function () { el.style.borderBottomColor = ''; }, { once: true });
-        }
-      });
-      if (!valid) return;
-      var btn = form.querySelector('.btn-submit');
-      var btnLabel = btn.querySelector('span');
-      btnLabel.textContent = 'Invio…';
-      btn.disabled = true;
+    (function () {
+      var form = document.getElementById('contactForm');
+      var ko = document.getElementById('formKo');
+      var aperta = Date.now();
+      var TESTI = {
+        invio: 'Invio…', invia: 'Invia',
+        ko: 'Il messaggio non è partito. Mandacelo da qui, il testo è già pronto: ',
+        o: ' oppure ', mail: 'email', oggetto: 'Nuovo progetto'
+      };
+      var campi = [].slice.call(form.querySelectorAll('[required]'));
 
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form)))
-      })
-        .then(function (res) { return res.json(); })
-        .then(function (data) {
-          if (data.success) {
+      function controlla(el) {
+        var ok = el.checkValidity() && el.value.trim() !== '';
+        var err = document.getElementById(el.id + '-errore');
+        el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        err.hidden = ok;
+        if (ok) el.removeAttribute('aria-describedby'); else el.setAttribute('aria-describedby', err.id);
+        return ok;
+      }
+      campi.forEach(function (el) {
+        el.setAttribute('aria-invalid', 'false');
+        el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') controlla(el); });
+        el.addEventListener('blur', function () { if (el.value.trim()) controlla(el); });
+      });
+
+      /* se l'invio non riesce il contatto non si perde: WhatsApp ed email con il testo già scritto */
+      function alternativa() {
+        var testo = form.message.value.trim() + '\n\n' + form.fname.value.trim() + ' · ' + form.email.value.trim();
+        ko.textContent = TESTI.ko;
+        [['WhatsApp', 'https://wa.me/390694533770?text=' + encodeURIComponent(testo)],
+         [TESTI.mail, 'mailto:info@juridabiankov.com?subject=' + encodeURIComponent(TESTI.oggetto) + '&body=' + encodeURIComponent(testo)]
+        ].forEach(function (v, i) {
+          if (i) ko.appendChild(document.createTextNode(TESTI.o));
+          var a = document.createElement('a');
+          a.textContent = v[0]; a.href = v[1];
+          if (!i) { a.target = '_blank'; a.rel = 'noopener'; }
+          ko.appendChild(a);
+        });
+        ko.appendChild(document.createTextNode('.'));
+        ko.hidden = false;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var sbagliati = campi.filter(function (el) { return !controlla(el); });
+        if (sbagliati.length) { sbagliati[0].focus(); return; }
+        ko.hidden = true;
+        /* antispam: nessuno compila il modulo in meno di 3 secondi */
+        if (Date.now() - aperta < 3000) { alternativa(); return; }
+        var btn = form.querySelector('.btn-submit');
+        var btnLabel = btn.querySelector('span');
+        btnLabel.textContent = TESTI.invio;
+        btn.disabled = true;
+
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        })
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            if (!data.success) throw new Error(data.message || 'Invio non riuscito');
             if (typeof window.gtag === 'function') window.gtag('event', 'contatto', { metodo: 'modulo', pagina: location.pathname, servizio: form.service.value || 'n/d' });
             form.style.display = 'none';
-            document.getElementById('formSuccess').classList.add('visible');
-          } else {
-            throw new Error(data.message || 'Invio non riuscito');
-          }
-        })
-        .catch(function () {
-          btnLabel.textContent = 'Errore, riprova';
-          btn.disabled = false;
-        });
-    });
+            var ok = document.getElementById('formSuccess');
+            ok.classList.add('visible');
+            ok.focus();
+          })
+          .catch(function () {
+            btnLabel.textContent = TESTI.invia;
+            btn.disabled = false;
+            alternativa();
+          });
+      });
+    })();
   </script>
-  <script src="anim.js?v=22" defer></script>
+  <script src="anim.js?v=23" defer></script>
   <script type="module" src="fx/parole.js?v=3"></script>
 </body>
 </html>

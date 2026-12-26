@@ -78,23 +78,31 @@
 
     /* hamburger button — stili inline per evitare conflitti CSS */
     var btn = document.createElement('button');
-    btn.setAttribute('aria-label', 'Menu');
-    btn.style.cssText = 'display:none;flex-direction:column;justify-content:center;gap:6px;width:36px;height:36px;background:none;border:none;cursor:pointer;padding:4px;position:relative;z-index:601;';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', T('Apri il menu', 'Open menu'));
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'jd-menu');
+    btn.style.cssText = 'display:none;flex-direction:column;justify-content:center;gap:6px;width:36px;height:36px;background:none;border:none;cursor:pointer;padding:4px;position:relative;z-index:601;color:#fff;';
     btn.innerHTML =
       '<span style="display:block;width:100%;height:1.5px;background:currentColor;transition:transform 0.4s,opacity 0.3s;transform-origin:center;"></span>' +
       '<span style="display:block;width:100%;height:1.5px;background:currentColor;transition:transform 0.4s,opacity 0.3s;transform-origin:center;"></span>';
     header.appendChild(btn);
 
     /* mostra su mobile */
+    var isOpen = false;
+    var stretto = window.matchMedia('(max-width: 860px)');   /* stesso limite in anim.css */
     function checkMobile() {
-      btn.style.display = window.innerWidth <= 600 ? 'flex' : 'none';
+      btn.style.display = stretto.matches ? 'flex' : 'none';
+      if (!stretto.matches && isOpen) apri(false);
     }
     checkMobile();
-    window.addEventListener('resize', checkMobile);
+    stretto.addEventListener('change', checkMobile);
 
     /* overlay — tutto inline */
     var overlay = document.createElement('div');
-    overlay.style.cssText = 'position:fixed;inset:0;z-index:600;background:#0c0c0c;display:flex;flex-direction:column;justify-content:center;padding:80px 36px 60px;opacity:0;pointer-events:none;transition:opacity 0.35s ease;';
+    overlay.id = 'jd-menu';
+    overlay.inert = true;
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:600;background:#111;display:flex;flex-direction:column;justify-content:center;padding:80px 36px 60px;opacity:0;pointer-events:none;transition:opacity 0.35s ease;';
 
     /* voci menu */
     nav.querySelectorAll('a').forEach(function (link) {
@@ -114,7 +122,7 @@
       var a = document.createElement('a');
       a.href = c[1]; a.textContent = c[0];
       if (c[2]) { a.target = '_blank'; a.rel = 'noopener'; }
-      a.style.cssText = 'flex:1;text-align:center;padding:14px 6px;border-radius:999px;font-family:Inter,-apple-system,Helvetica,sans-serif;font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;' +
+      a.style.cssText = 'flex:1;text-align:center;padding:14px 6px;border-radius:999px;font-family:Inter,-apple-system,Helvetica,sans-serif;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;' +
         (i === 0 ? 'background:#c4b49c;color:#111;' : 'border:1px solid #2a2a2a;color:rgba(255,255,255,0.75);');
       cont.appendChild(a);
     });
@@ -127,54 +135,49 @@
      ['Behance','https://www.behance.net/juridabiankov'],
      ['LinkedIn','https://www.linkedin.com/in/juri-dabiankov-51998220/']].forEach(function(item) {
       var a = document.createElement('a');
-      a.href = item[1]; a.target = '_blank'; a.textContent = item[0];
-      a.style.cssText = 'font-family:Inter,-apple-system,Helvetica,sans-serif;font-size:10px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,0.3);transition:color 0.2s;';
-      a.addEventListener('mouseenter', function () { a.style.color = 'rgba(255,255,255,0.7)'; });
-      a.addEventListener('mouseleave', function () { a.style.color = 'rgba(255,255,255,0.3)'; });
+      a.href = item[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = item[0];
+      a.style.cssText = 'font-family:Inter,-apple-system,Helvetica,sans-serif;font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.62);transition:color 0.2s;';
+      a.addEventListener('mouseenter', function () { a.style.color = '#fff'; });
+      a.addEventListener('mouseleave', function () { a.style.color = 'rgba(255,255,255,0.62)'; });
       footer.appendChild(a);
     });
     overlay.appendChild(footer);
 
     document.body.appendChild(overlay);
 
-    /* white su pagine scure, nero su pagine chiare / header scrolled */
-    function syncBtnColor() {
-      var scrolled = header.classList.contains('scrolled');
-      if (scrolled) {
-        btn.style.color = '#0c0c0c';
+    /* tutte le pagine sono scure (#111): il pulsante resta bianco, anche con l'header pieno */
+    var fuori = [];
+    function apri(si) {
+      if (si === isOpen) return;
+      isOpen = si;
+      overlay.style.opacity        = si ? '1' : '0';
+      overlay.style.pointerEvents  = si ? 'auto' : 'none';
+      overlay.inert = !si;
+      document.body.style.overflow = si ? 'hidden' : '';
+      /* l'header sale sopra il menu, così la X si vede e si tocca */
+      header.style.zIndex         = si ? '601' : '';
+      header.style.background     = si ? 'transparent' : '';
+      header.style.borderColor    = si ? 'transparent' : '';
+      btn.setAttribute('aria-expanded', si ? 'true' : 'false');
+      btn.setAttribute('aria-label', si ? T('Chiudi il menu', 'Close menu') : T('Apri il menu', 'Open menu'));
+      var spans = btn.querySelectorAll('span');
+      spans[0].style.transform = si ? 'translateY(3.75px) rotate(45deg)'  : '';
+      spans[1].style.transform = si ? 'translateY(-3.75px) rotate(-45deg)' : '';
+      /* a menu aperto il fuoco resta tra header e menu: il resto della pagina è inerte */
+      if (si) {
+        fuori = [].filter.call(document.body.children, function (el) { return el !== header && el !== overlay && !el.inert; });
+        fuori.forEach(function (el) { el.inert = true; });
       } else {
-        var bg  = window.getComputedStyle(document.body).backgroundColor;
-        var rgb = bg.match(/\d+/g);
-        var lum = rgb ? (parseInt(rgb[0]) * 299 + parseInt(rgb[1]) * 587 + parseInt(rgb[2]) * 114) / 1000 : 255;
-        btn.style.color = lum < 100 ? '#ffffff' : '#0c0c0c';
+        fuori.forEach(function (el) { el.inert = false; });
+        fuori = [];
       }
     }
-    syncBtnColor();
-    new MutationObserver(syncBtnColor).observe(header, { attributes: true, attributeFilter: ['class'] });
-
-    var isOpen = false;
-    btn.addEventListener('click', function () {
-      isOpen = !isOpen;
-      overlay.style.opacity        = isOpen ? '1' : '0';
-      overlay.style.pointerEvents  = isOpen ? 'all' : 'none';
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-      /* X animation */
-      var spans = btn.querySelectorAll('span');
-      spans[0].style.transform = isOpen ? 'translateY(3.75px) rotate(45deg)'  : '';
-      spans[1].style.transform = isOpen ? 'translateY(-3.75px) rotate(-45deg)' : '';
+    btn.addEventListener('click', function () { apri(!isOpen); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen) { apri(false); btn.focus(); }
     });
-
-    overlay.querySelectorAll('a').forEach(function (a) {
-      if (a.closest && a.closest('[style*="position:absolute"]')) return;
-      a.addEventListener('click', function () {
-        isOpen = false;
-        overlay.style.opacity       = '0';
-        overlay.style.pointerEvents = 'none';
-        document.body.style.overflow = '';
-        var spans = btn.querySelectorAll('span');
-        spans[0].style.transform = '';
-        spans[1].style.transform = '';
-      });
+    overlay.addEventListener('click', function (e) {
+      if (e.target.closest('a')) apri(false);
     });
   }
 
@@ -383,21 +386,22 @@
      Solo sulle pagine works/ che non hanno già un blocco contatti (Cinema, Sampdoria hanno il loro).
      Il messaggio WhatsApp cita la pagina da sé: conFonte() aggiunge «(pagina <nome progetto>)». */
   function initFineCaso() {
-    if (!/\/works\//.test(location.pathname)) return;
+    var generale = /\/(about|services|works|en\/work)(\.html)?$/.test(location.pathname);
+    if (!generale && !/\/works\//.test(location.pathname)) return;
     if (document.querySelector('.contatto-sala, [data-contatti], meta[http-equiv="refresh"]')) return;
-    var dopo = document.querySelector('a.next') || document.querySelector('footer');
+    var dopo = document.querySelector('a.next') || document.querySelector('body > footer') || document.querySelector('footer');
     if (!dopo) return;
     var st = document.createElement('style');
     st.textContent =
       '.jd-fine{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;padding:120px 64px;border-top:1px solid #2a2a2a;background:#111;color:#fff;font-family:Inter,-apple-system,Helvetica,sans-serif;}' +
-      '.jd-fine .lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#78786e;margin:0 0 24px;}' +
+      '.jd-fine .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9a9a90;margin:0 0 24px;}' +
       '.jd-fine h2{font-size:clamp(34px,4.6vw,68px);font-weight:800;line-height:.95;letter-spacing:-.03em;text-transform:uppercase;margin:0;}' +
       '.jd-fine h2 em{font-style:normal;color:#c4b49c;}' +
-      '.jd-fine p{font-size:15px;line-height:1.7;color:#78786e;max-width:440px;margin:24px 0 0;}' +
+      '.jd-fine p{font-size:15px;line-height:1.7;color:#9a9a90;max-width:440px;margin:24px 0 0;}' +
       '.jd-fine .az{display:flex;flex-direction:column;}' +
-      '.jd-fine .az a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid #2a2a2a;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:#fff;transition:color .2s,padding .3s;}' +
+      '.jd-fine .az a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid #2a2a2a;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:#fff;transition:color .2s,padding .3s;}' +
       '.jd-fine .az a:first-child{border-top:1px solid #2a2a2a;}' +
-      '.jd-fine .az a span:last-child{color:#78786e;letter-spacing:.06em;text-transform:none;font-size:14px;}' +
+      '.jd-fine .az a span:last-child{color:#9a9a90;letter-spacing:.06em;text-transform:none;font-size:14px;}' +
       '.jd-fine .az a:hover{color:#c4b49c;padding-left:8px;}' +
       '.jd-fine .az a.wa{color:#c4b49c;}' +
       '@media(max-width:900px){.jd-fine{grid-template-columns:1fr;gap:40px;padding:80px 24px;}}' +
@@ -406,15 +410,15 @@
     var s = document.createElement('section');
     s.className = 'jd-fine';
     s.setAttribute('data-contatti', '');
-    s.setAttribute('aria-label', 'Contatti');
+    s.setAttribute('aria-label', T('Contatti', 'Contact'));
     s.innerHTML =
-      '<div><p class="lbl">Ti serve qualcosa di simile?</p>' +
-      '<h2>Un progetto<br>come <em>questo?</em></h2>' +
-      '<p>Raccontaci cosa ti serve: ti rispondiamo entro 24 ore lavorative. La prima chiacchierata è gratuita.</p></div>' +
+      '<div><p class="lbl">' + (generale ? T('Contatti', 'Contact') : 'Ti serve qualcosa di simile?') + '</p>' +
+      '<h2>' + (generale ? T('Un progetto<br><em>in mente?</em>', 'A project<br><em>in mind?</em>') : 'Un progetto<br>come <em>questo?</em>') + '</h2>' +
+      '<p>' + T('Raccontaci cosa ti serve: ti rispondiamo entro 24 ore lavorative. La prima chiacchierata è gratuita.', 'Tell us what you need: we reply within one working day. The first call is free.') + '</p></div>' +
       '<div class="az">' +
-      '<a class="wa" href="https://wa.me/390694533770?text=' + encodeURIComponent('Ciao Juri, ti scrivo dal sito: vorrei un progetto simile. ') + '" target="_blank" rel="noopener"><span>WhatsApp</span><span>Scrivici in chat</span></a>' +
-      '<a href="' + CONTATTI.tel + '"><span>Telefono</span><span>06 9453 3770</span></a>' +
-      '<a href="mailto:info@juridabiankov.com?subject=' + encodeURIComponent('Un progetto come ' + nomePagina()) + '"><span>Email</span><span>info@juridabiankov.com</span></a>' +
+      '<a class="wa" href="https://wa.me/390694533770?text=' + encodeURIComponent(generale ? T('Ciao Juri, ti scrivo dal sito per un progetto: ', 'Hi Juri, I\'m writing from your website about a project: ') : 'Ciao Juri, ti scrivo dal sito: vorrei un progetto simile. ') + '" target="_blank" rel="noopener"><span>WhatsApp</span><span>' + T('Scrivici in chat', 'Chat with us') + '</span></a>' +
+      '<a href="' + CONTATTI.tel + '"><span>' + T('Telefono', 'Phone') + '</span><span>06 9453 3770</span></a>' +
+      '<a href="mailto:info@juridabiankov.com?subject=' + encodeURIComponent(generale ? T('Nuovo progetto', 'New project') : 'Un progetto come ' + nomePagina()) + '"><span>Email</span><span>info@juridabiankov.com</span></a>' +
       '</div>';
     dopo.parentNode.insertBefore(s, dopo);
   }
@@ -444,7 +448,7 @@
       'opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1);}' +
       '.jd-dock.on{opacity:1;transform:none;pointer-events:auto;}' +
       '.jd-dock a{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:999px;color:rgba(255,255,255,.62);text-decoration:none;' +
-      'font:500 10px/1 Inter,-apple-system,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:color .2s,background .2s;}' +
+      'font:500 12px/1 Inter,-apple-system,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:color .2s,background .2s;}' +
       '.jd-dock a:hover,.jd-dock a:focus-visible{color:#111;background:#c4b49c;outline:none;}' +
       '.jd-dock a.wa{color:#111;background:#c4b49c;padding:0 16px;}' +
       '.jd-dock a.wa:hover{background:#fff;}' +
@@ -549,13 +553,13 @@
 
     var st = document.createElement('style');
     st.textContent =
-      '.jd-consenso{position:fixed;left:24px;bottom:24px;z-index:520;max-width:380px;padding:22px 22px 18px;background:#1b1b1b;border:1px solid #2a2a2a;color:rgba(255,255,255,.72);' +
+      '.jd-consenso{position:fixed;right:24px;bottom:24px;z-index:520;max-width:380px;padding:22px 22px 18px;background:#1b1b1b;border:1px solid #2a2a2a;color:rgba(255,255,255,.72);' +
       'font:300 13px/1.65 Inter,-apple-system,Helvetica,sans-serif;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s;}' +
       '.jd-consenso.on{opacity:1;transform:none;}' +
       '.jd-consenso p{margin:0 0 16px;}' +
       '.jd-consenso a{color:#c4b49c;text-decoration:none;}' +
       '.jd-consenso .b{display:flex;gap:8px;}' +
-      '.jd-consenso button{flex:1;height:40px;border-radius:999px;font:600 10px/1 Inter,-apple-system,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;' +
+      '.jd-consenso button{flex:1;height:40px;border-radius:999px;font:600 12px/1 Inter,-apple-system,Helvetica,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;' +
       'border:1px solid #c4b49c;background:transparent;color:#c4b49c;transition:background .2s,color .2s;}' +
       '.jd-consenso button:hover,.jd-consenso button:focus-visible{background:#c4b49c;color:#111;outline:none;}' +
       '@media(max-width:600px){.jd-consenso{left:12px;right:12px;bottom:12px;max-width:none;}}';
@@ -571,6 +575,7 @@
       '<div class="b"><button type="button" data-v="no">' + T('Rifiuta', 'Decline') + '</button><button type="button" data-v="si">' + T('Accetta', 'Accept') + '</button></div>';
     document.body.appendChild(box);
     window._jdBanner = true;
+    document.body.classList.add('jd-con-banner');
     requestAnimationFrame(function () { box.classList.add('on'); });
 
     box.addEventListener('click', function (e) {
@@ -580,6 +585,7 @@
       if (v === 'si') caricaGA();
       box.remove();
       window._jdBanner = false;
+      document.body.classList.remove('jd-con-banner');
       if (window._jdDockAggiorna) window._jdDockAggiorna();
     });
   }

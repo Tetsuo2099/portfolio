@@ -21,6 +21,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="hero-videos/poster/ipc-highlight.jpg" fetchpriority="high">
   <link href="/fonts/inter.css?v=1" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,7 +31,7 @@
       --surface:  #1b1b1b;
       --hairline: #2a2a2a;
       --ink:      #ffffff;
-      --muted:    #78786e;
+      --muted:    #9a9a90;
       --accent:   #c4b49c;
       --sans: 'Inter', -apple-system, Helvetica, sans-serif;
     }
@@ -59,7 +60,7 @@
     .logo-link img { height: 40px; width: auto; display: block; filter: invert(1); }
     nav { display: flex; align-items: center; gap: 40px; }
     nav a {
-      font-size: 11px; font-weight: 500; letter-spacing: 0.13em;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.10em;
       text-transform: uppercase; text-decoration: none;
       color: rgba(255,255,255,0.55); transition: color 0.2s;
     }
@@ -84,8 +85,16 @@
     .hero::after {
       content: '';
       position: absolute; inset: auto 0 0;
-      height: 50%;
-      background: linear-gradient(to top, rgba(17,17,17,0.75) 0%, transparent 100%);
+      height: 70%;
+      background: linear-gradient(to top, rgba(17,17,17,0.85) 0%, transparent 100%);
+      pointer-events: none; z-index: 2;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0 0 auto;
+      height: 160px;
+      background: linear-gradient(to bottom, rgba(17,17,17,0.6) 0%, transparent 100%);
       pointer-events: none; z-index: 2;
     }
 
@@ -96,8 +105,8 @@
       padding: 0 64px 56px;
     }
     .hero-label {
-      font-size: 10px; letter-spacing: 0.22em;
-      text-transform: uppercase; color: rgba(255,255,255,0.45);
+      font-size: 12px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(255,255,255,.62);
       margin-bottom: 12px;
     }
     .hero-headline {
@@ -108,20 +117,26 @@
     }
     .hero-headline em { font-style: normal; color: var(--accent); }
 
-    .hero-actions { display: flex; gap: 24px; align-items: center; }
-    .hero-cta {
-      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
-      text-decoration: none; color: var(--ink);
-      display: flex; align-items: center; gap: 8px;
-      transition: gap 0.3s;
+    .hero-promessa {
+      font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.8);
+      max-width: 560px; margin-bottom: 32px;
     }
-    .hero-cta::after { content: '→'; }
-    .hero-cta:hover { gap: 14px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+    .hero-cta, .footer-scrivici {
+      display: inline-flex; align-items: center; gap: 10px;
+      height: 52px; padding: 0 28px; border-radius: 999px;
+      background: var(--accent); color: var(--canvas);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; transition: background 0.25s;
+    }
+    .hero-cta::after, .footer-scrivici::after { content: '→'; }
+    .hero-cta:hover, .footer-scrivici:hover { background: var(--ink); }
     .hero-cta-outline {
-      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
-      text-decoration: none; color: var(--muted); transition: color 0.2s;
+      font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; color: var(--ink);
+      border-bottom: 1px solid var(--accent); padding: 6px 0; transition: color 0.2s;
     }
-    .hero-cta-outline:hover { color: var(--ink); }
+    .hero-cta-outline:hover { color: var(--accent); }
 
     .hero-scroll {
       position: absolute; top: 50%; right: 40px;
@@ -130,8 +145,8 @@
     }
     .hero-scroll span {
       writing-mode: vertical-rl;
-      font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
-      color: rgba(255,255,255,0.35);
+      font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,.62);
     }
     .hero-scroll-line {
       width: 1px; height: 48px;
@@ -143,6 +158,13 @@
       50%       { opacity: 1;   transform: scaleY(0.6); }
     }
 
+    /* ── CLIENTI ── */
+    .clienti { border-bottom: 1px solid var(--hairline); padding: 28px 64px; display: flex; align-items: baseline; gap: 16px 40px; flex-wrap: wrap; }
+    .clienti p { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .clienti ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 32px; }
+    .clienti a { font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; transition: color 0.2s; }
+    .clienti a:hover { color: var(--accent); }
+
     /* ── MANIFESTO ── */
     .manifesto {
       background: var(--canvas);
@@ -151,7 +173,7 @@
     }
     .manifesto-inner { max-width: 900px; }
     .section-label {
-      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
       color: var(--muted); margin-bottom: 40px;
       display: flex; align-items: center; gap: 16px;
     }
@@ -179,7 +201,7 @@
     .service-tag {
       display: inline-flex; align-items: center; gap: 12px;
       padding: 20px 32px;
-      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase;
       color: var(--muted); border-right: 1px solid var(--hairline);
       transition: color 0.2s; cursor: pointer; text-decoration: none;
     }
@@ -241,13 +263,22 @@
       border-bottom: 1px solid var(--hairline);
     }
     .works-header-title {
-      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
+      font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
     }
     .works-header-link {
-      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase;
       text-decoration: none; color: var(--accent);
       display: flex; align-items: center; gap: 8px; transition: gap 0.3s;
     }
+    .works-header-az { display: flex; align-items: center; gap: 28px; }
+    .carousel-pausa {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0;
+      background: none; border: none; color: var(--muted); cursor: pointer;
+      font-family: var(--sans); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s;
+    }
+    .carousel-pausa[hidden] { display: none; }
+    .carousel-pausa:hover { color: var(--ink); }
+    .carousel-pausa svg { width: 12px; height: 12px; fill: currentColor; }
     .works-header-link::after { content: '→'; }
     .works-header-link:hover { gap: 14px; }
 
@@ -300,7 +331,7 @@
       flex: 1;
     }
     .featured-category {
-      font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: 0.13em; text-transform: uppercase;
       color: var(--muted);
     }
     .featured-title {
@@ -309,7 +340,7 @@
     }
     .featured-title em { font-style: normal; color: var(--accent); }
     .featured-cta {
-      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase;
       color: var(--accent); display: flex; align-items: center; gap: 8px;
       opacity: 0; transform: translateY(4px);
       transition: opacity 0.3s, transform 0.3s;
@@ -352,7 +383,7 @@
     .studio-bio { font-size: 15px; line-height: 1.8; color: var(--muted); }
     .cta-link {
       display: inline-flex; align-items: center; gap: 10px;
-      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase;
       text-decoration: none; color: var(--accent);
       border-bottom: 1px solid var(--accent); padding-bottom: 2px;
       width: fit-content; transition: opacity 0.2s;
@@ -370,6 +401,7 @@
       line-height: 0.92; letter-spacing: -0.04em; text-transform: uppercase;
       margin-bottom: 72px;
     }
+    .footer-scrivici { margin: -32px 0 64px; }
     .footer-cta em { font-style: normal; color: var(--accent); }
     .footer-bottom {
       display: flex; justify-content: space-between; align-items: flex-end;
@@ -377,17 +409,22 @@
     }
     .footer-links { display: flex; gap: 40px; flex-wrap: wrap; }
     .footer-links a {
-      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase;
       text-decoration: none; color: var(--muted); transition: color 0.2s;
     }
     .footer-links a:hover { color: var(--ink); }
     .footer-servizi { gap: 12px 32px; margin-bottom: 28px; }
-    .footer-copy { font-size: 10px; color: var(--muted); letter-spacing: 0.08em; }
+    .footer-copy { font-size: 12px; color: var(--muted); letter-spacing: 0.05em; }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 860px) {
       header { padding: 0 24px; }
       .hero-content { padding: 0 24px 40px; }
+      .hero-headline { margin-bottom: 24px; }
+      .hero-promessa { font-size: 15px; margin-bottom: 24px; }
+      .clienti { padding: 24px; }
+      /* finché c'è il banner cookie i pulsanti restano sopra */
+      body.jd-con-banner .hero-content { padding-bottom: 200px; }
       .hero-headline { font-size: min(52px, 10.5vw); }
       .hero-scroll { display: none; }
       .manifesto { padding: 72px 24px; }
@@ -404,7 +441,7 @@
       .service-tag { border-right: none; border-bottom: 1px solid var(--hairline); width: 100%; padding: 18px 4px; }
     }
   </style>
-  <link rel="stylesheet" href="anim.css?v=15">
+  <link rel="stylesheet" href="anim.css?v=16">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -431,16 +468,30 @@
       "name": "Juri Dabiankov Studio",
       "url": "https://juridabiankov.com/",
       "telephone": "+39 06 9453 3770",
-    "vatID": "IT11157941003",
+      "vatID": "IT11157941003",
       "image": "https://juridabiankov.com/images/og-cover.jpg",
       "logo": "https://juridabiankov.com/images/logo.svg",
       "description": "Agenzia di comunicazione e web con base a Roma: brand identity, siti web, social media, eventi, packaging e campagne.",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Roma",
-        "addressCountry": "IT"
+        "addressCountry": "IT",
+        "addressRegion": "RM"
       },
-      "areaServed": "IT",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Roma"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Città metropolitana di Roma"
+        },
+        {
+          "@type": "Country",
+          "name": "Italia"
+        }
+      ],
       "founder": {
         "@id": "https://juridabiankov.com/#juri"
       },
@@ -452,6 +503,21 @@
         "Comunicazione eventi",
         "Packaging",
         "Campagne pubblicitarie"
+      ],
+      "email": "info@juridabiankov.com",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:30",
+          "closes": "18:30"
+        }
       ]
     },
     {
@@ -475,7 +541,7 @@
       <img src="images/logo.svg" alt="Juri Dabiankov Studio">
     </a>
     <nav>
-      <a href="works.html">Works</a>
+      <a href="works.html">Lavori</a>
       <a href="cinema.html">Cinema</a>
       <a href="services.html">Servizi</a>
       <a href="about.html">Studio</a>
@@ -485,11 +551,11 @@
 
   <!-- ── HERO ── -->
   <section class="hero" id="hero">
-    <div class="video-layer" id="layerA">
-      <video muted playsinline preload="auto"></video>
+    <div class="video-layer active" id="layerA">
+      <video muted playsinline autoplay preload="auto" poster="hero-videos/poster/ipc-highlight.jpg" src="hero-videos/ipc-highlight.mp4"></video>
     </div>
     <div class="video-layer" id="layerB">
-      <video muted playsinline preload="auto"></video>
+      <video muted playsinline preload="none"></video>
     </div>
 
     <div class="hero-content">
@@ -500,16 +566,30 @@
         IN IDENTITÀ.
       </h1>
       <script src="fx/titoli.js?v=4"></script>
+      <p class="hero-promessa">Brand, siti, eventi e packaging per aziende che vogliono farsi riconoscere. Oltre vent'anni di esperienza e più di 50 packaging progettati.</p>
       <div class="hero-actions">
-        <a class="hero-cta" href="works.html">Selected Works</a>
-        <a class="hero-cta-outline" href="about.html">Studio</a>
+        <a class="hero-cta" href="contact.html">Raccontaci il progetto</a>
+        <a class="hero-cta-outline" href="works.html">Guarda i lavori</a>
       </div>
     </div>
 
     <div class="hero-scroll">
       <div class="hero-scroll-line"></div>
-      <span>Scroll</span>
+      <span>Scorri</span>
     </div>
+  </section>
+
+  <!-- ── CLIENTI ── -->
+  <section class="clienti" aria-labelledby="clientiTitolo">
+    <p id="clientiTitolo">Abbiamo lavorato per</p>
+    <ul>
+      <li><a href="works/ipc-italia.html">Italia Polo Challenge</a></li>
+      <li><a href="works/altaroma.html">Altaroma</a></li>
+      <li><a href="works/sampdoria.html">U.C. Sampdoria</a></li>
+      <li><a href="works/adv-c.html">Coca-Cola, Schweppes, Bepanthen</a></li>
+      <li><a href="works/packstyle.html">Packstyle</a></li>
+      <li><a href="works/polo-club.html">Centro Ippico Punta Ala</a></li>
+    </ul>
   </section>
 
   <!-- ── MANIFESTO ── -->
@@ -546,8 +626,11 @@
   <!-- ── SELECTED WORKS ── -->
   <section class="works-section">
     <div class="works-header">
-      <span class="works-header-title">Selected Works</span>
-      <a class="works-header-link" href="works.html">Tutti i lavori</a>
+      <span class="works-header-title">Lavori scelti</span>
+      <div class="works-header-az">
+        <button class="carousel-pausa" id="carouselPausa" type="button" aria-controls="carouselTrack" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><span>Pausa</span></button>
+        <a class="works-header-link" href="works.html">Tutti i lavori</a>
+      </div>
     </div>
 
     <div class="carousel-wrapper">
@@ -562,7 +645,7 @@
           <div class="featured-info">
             <span class="featured-category">Eventi · Print</span>
             <h3 class="featured-title">IPC Italia<br><em>Polo Challenge</em></h3>
-            <span class="featured-cta">View project</span>
+            <span class="featured-cta">Guarda il progetto</span>
           </div>
         </a>
 
@@ -574,7 +657,7 @@
           <div class="featured-info">
             <span class="featured-category">Eventi · Identity</span>
             <h3 class="featured-title">Centro Ippico<br><em>Punta Ala</em></h3>
-            <span class="featured-cta">View project</span>
+            <span class="featured-cta">Guarda il progetto</span>
           </div>
         </a>
 
@@ -586,7 +669,7 @@
           <div class="featured-info">
             <span class="featured-category">Brand Identity · Logo</span>
             <h3 class="featured-title"><em>Scrubols</em><br>Brand Identity</h3>
-            <span class="featured-cta">View project</span>
+            <span class="featured-cta">Guarda il progetto</span>
           </div>
         </a>
 
@@ -598,7 +681,7 @@
           <div class="featured-info">
             <span class="featured-category">Brand Identity · Packaging</span>
             <h3 class="featured-title">Bloom<br><em>Valley</em></h3>
-            <span class="featured-cta">View project</span>
+            <span class="featured-cta">Guarda il progetto</span>
           </div>
         </a>
 
@@ -610,7 +693,7 @@
           <div class="featured-info">
             <span class="featured-category">Advertising · Art Direction</span>
             <h3 class="featured-title">ADV<br><em>Campagne</em></h3>
-            <span class="featured-cta">View project</span>
+            <span class="featured-cta">Guarda il progetto</span>
           </div>
         </a>
 
@@ -622,7 +705,7 @@
           <div class="featured-info">
             <span class="featured-category">Packaging · Identity</span>
             <h3 class="featured-title">Packstyle<br><em>Layout Studio</em></h3>
-            <span class="featured-cta">View project</span>
+            <span class="featured-cta">Guarda il progetto</span>
           </div>
         </a>
 
@@ -634,7 +717,7 @@
           <div class="featured-info">
             <span class="featured-category">Brand Identity · Web</span>
             <h3 class="featured-title">Full<em>wall</em></h3>
-            <span class="featured-cta">View project</span>
+            <span class="featured-cta">Guarda il progetto</span>
           </div>
         </a>
 
@@ -646,7 +729,7 @@
           <div class="featured-info">
             <span class="featured-category">Eventi · Fashion</span>
             <h3 class="featured-title">Alta<em>roma</em><br>Fashion Week</h3>
-            <span class="featured-cta">View project</span>
+            <span class="featured-cta">Guarda il progetto</span>
           </div>
         </a>
 
@@ -658,7 +741,7 @@
           <div class="featured-info">
             <span class="featured-category">Eventi · Print</span>
             <h3 class="featured-title"><em>ECIMC</em><br>2026</h3>
-            <span class="featured-cta">View project</span>
+            <span class="featured-cta">Guarda il progetto</span>
           </div>
         </a>
 
@@ -670,7 +753,7 @@
           <div class="featured-info">
             <span class="featured-category">Logo · Identity</span>
             <h3 class="featured-title">Logo<em>types</em></h3>
-            <span class="featured-cta">View project</span>
+            <span class="featured-cta">Guarda il progetto</span>
           </div>
         </a>
 
@@ -682,7 +765,7 @@
           <div class="featured-info">
             <span class="featured-category">App · UI Design</span>
             <h3 class="featured-title">Safari<br><em>d'Arte</em></h3>
-            <span class="featured-cta">View project</span>
+            <span class="featured-cta">Guarda il progetto</span>
           </div>
         </a>
 
@@ -711,6 +794,7 @@
     <div class="footer-cta" data-anim="line">
       <span>FACCIAMO<br>BRILLARE <a class="cta-polvere" href="contact.html"><em data-polvere>IL TUO</em></a><br>BRAND.</span>
     </div>
+    <a class="footer-scrivici" href="contact.html">Scrivici</a>
     <nav class="footer-links footer-servizi" aria-label="Servizi">
       <a href="agenzia-comunicazione-roma.html">Agenzia di comunicazione Roma</a>
       <a href="siti-web-aziende.html">Siti web per aziende</a>
@@ -740,46 +824,45 @@
 
     /* ── HERO VIDEO PLAYLIST (crossfade) ── */
     (function () {
+      /* il primo clip è fisso (src e poster nell'HTML: si vede subito); gli altri in ordine casuale */
       var srcs = [
-        'hero-videos/hero-montage-v2.mp4',
         'hero-videos/final-vf.mp4',
         'hero-videos/ready-next-level.mp4',
-        'hero-videos/ipc-highlight.mp4',
+        'hero-videos/hero-montage-v2.mp4',
         'hero-videos/punta-ala.mp4'
       ];
       for (var i = srcs.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
         var t = srcs[i]; srcs[i] = srcs[j]; srcs[j] = t;
       }
+      srcs.unshift('hero-videos/ipc-highlight.mp4');
       var idx = 0;
-      var lA = document.getElementById('layerA');
-      var lB = document.getElementById('layerB');
-      var vA = lA.querySelector('video');
-      var vB = lB.querySelector('video');
-      var activeLyr = lA, activeVid = vA;
-      var standbyLyr = lB, standbyVid = vB;
+      var activeLyr = document.getElementById('layerA'), activeVid = activeLyr.querySelector('video');
+      var standbyLyr = document.getElementById('layerB'), standbyVid = standbyLyr.querySelector('video');
+      activeVid.play().catch(function () {});
 
-      // il primo fotogramma di ogni clip come poster: su una connessione lenta si vede subito un'immagine, mai il nero
+      /* con «risparmio dati» resta solo il primo clip, in loop */
+      if (navigator.connection && navigator.connection.saveData) { activeVid.loop = true; return; }
+
       function poster(src) { return src.replace('hero-videos/', 'hero-videos/poster/').replace('.mp4', '.jpg'); }
+      function segui(vid) { vid.addEventListener('timeupdate', quasiFine); vid.addEventListener('ended', onEnded, { once: true }); }
 
-      function startActive() {
-        activeVid.poster = poster(srcs[idx]);
-        activeVid.src = srcs[idx];
-        activeVid.load();
-        activeVid.play().catch(function () {});
-        activeLyr.classList.add('active');
-        activeVid.addEventListener('ended', onEnded, { once: true });
-        preloadStandby();
-      }
-
+      var pronto = false;   /* il clip successivo è già in caricamento? */
       function preloadStandby() {
-        var nextIdx = (idx + 1) % srcs.length;
-        standbyVid.poster = poster(srcs[nextIdx]);
-        standbyVid.src = srcs[nextIdx];
+        if (pronto) return;
+        pronto = true;
+        var src = srcs[(idx + 1) % srcs.length];
+        standbyVid.preload = 'auto';
+        standbyVid.poster = poster(src);
+        standbyVid.src = src;
         standbyVid.load();
       }
-
+      function quasiFine() {
+        if (this === activeVid && this.duration - this.currentTime < 15) preloadStandby();
+      }
       function onEnded() {
+        preloadStandby();
+        activeVid.removeEventListener('timeupdate', quasiFine);
         idx = (idx + 1) % srcs.length;
         standbyVid.play().catch(function () {});
         standbyLyr.classList.add('active');
@@ -787,11 +870,10 @@
         var tL = activeLyr, tV = activeVid;
         activeLyr = standbyLyr; activeVid = standbyVid;
         standbyLyr = tL; standbyVid = tV;
-        activeVid.addEventListener('ended', onEnded, { once: true });
-        setTimeout(preloadStandby, 1600);
+        pronto = false;
+        segui(activeVid);
       }
-
-      startActive();
+      segui(activeVid);
     })();
 
     /* ── CAROUSEL ── */
@@ -834,8 +916,17 @@
       var pos = track.scrollLeft, fermo = 0, visibile = false, ultimo = 0, attivo = false;
       function meta() { return orig.length ? (track.children[orig.length].offsetLeft - track.children[0].offsetLeft) : 0; }
       function pausa(ms) { fermo = performance.now() + ms; track.style.scrollSnapType = ''; }
+      var inPausa = false;          /* scelta di chi guarda: resta finché non preme «Riprendi» */
+      var btnPausa = document.getElementById('carouselPausa');
+      btnPausa.hidden = false;
+      btnPausa.addEventListener('click', function () {
+        inPausa = !inPausa;
+        btnPausa.querySelector('span').textContent = inPausa ? 'Riprendi' : 'Pausa';
+        btnPausa.querySelector('path').setAttribute('d', inPausa ? 'M2 1l9 5-9 5z' : 'M2 1h3v10H2zM7 1h3v10H7z');
+        if (inPausa) track.style.scrollSnapType = ''; else { fermo = 0; avvia(); }
+      });
       function giro(t) {
-        if (!visibile) { attivo = false; return; }
+        if (!visibile || inPausa) { attivo = false; return; }
         var dt = Math.min((t - ultimo) / 1000, 0.05); ultimo = t;
         if (t > fermo) {
           if (track.style.scrollSnapType !== 'none') { track.style.scrollSnapType = 'none'; pos = track.scrollLeft; }
@@ -846,7 +937,7 @@
         }
         requestAnimationFrame(giro);
       }
-      function avvia() { if (!attivo && visibile) { attivo = true; ultimo = performance.now(); requestAnimationFrame(giro); } }
+      function avvia() { if (!attivo && visibile && !inPausa) { attivo = true; ultimo = performance.now(); requestAnimationFrame(giro); } }
       ['pointerdown', 'touchstart', 'wheel'].forEach(function (ev) {
         track.addEventListener(ev, function () { pausa(4000); }, { passive: true });
       });
@@ -859,7 +950,7 @@
     })();
   </script>
 
-  <script src="anim.js?v=22" defer></script>
+  <script src="anim.js?v=23" defer></script>
   <script type="module" src="fx/parole.js?v=3"></script>
 </body>
 </html>

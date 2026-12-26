@@ -136,7 +136,7 @@
       --surface:  #1b1b1b;
       --hairline: #2a2a2a;
       --ink:      #ffffff;
-      --muted:    #78786e;
+      --muted:    #9a9a90;
       --accent:   #c4b49c;
       --sans: 'Inter', -apple-system, Helvetica, sans-serif;
     }
@@ -162,7 +162,7 @@
     .logo-link img { height: 40px; width: auto; display: block; filter: invert(1); }
     nav { display: flex; align-items: center; gap: 40px; }
     nav a {
-      font-size: 11px; font-weight: 500; letter-spacing: 0.13em;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.10em;
       text-transform: uppercase; text-decoration: none;
       color: var(--ink); opacity: 0.5; transition: opacity 0.2s;
     }
@@ -197,7 +197,7 @@
       background: linear-gradient(to right, rgba(17,17,17,0.55) 0%, rgba(17,17,17,0) 65%), linear-gradient(to bottom, rgba(17,17,17,0.5) 0%, rgba(17,17,17,0.4) 40%, rgba(17,17,17,0.92) 100%);
     }
     .hero-content { position: relative; z-index: 3; }
-    .hero-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 24px; }
+    .hero-label { font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,.62); margin-bottom: 24px; }
     .hero-title {
       font-size: clamp(80px, 14vw, 200px); font-weight: 800;
       line-height: 0.88; letter-spacing: -0.03em; text-transform: uppercase;
@@ -213,7 +213,7 @@
       display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
       border-bottom: 1px solid var(--hairline);
     }
-    .detail-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
+    .detail-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
     .detail-headline {
       font-size: clamp(28px, 3.5vw, 48px); font-weight: 800;
       letter-spacing: -0.03em; text-transform: uppercase; line-height: 1.0;
@@ -235,7 +235,7 @@
 
     /* ── LAVORI: allestimento come la pagina Cinema ── */
     .opere-hd { display: flex; align-items: center; gap: 24px; padding: 36px 64px; border-bottom: 1px solid var(--hairline); }
-    .opere-hd span, .opere-hd a { font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+    .opere-hd span, .opere-hd a { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
     .opere-hd a { color: var(--accent); }
     .opere-hd a::after { content: ' →'; }
     .opere-hd i { flex: 1; height: 1px; background: var(--hairline); }
@@ -250,17 +250,17 @@
     .parete .coppia img { max-height: 64svh; max-width: 46%; }
     .cartellino { padding: clamp(48px, 6vw, 96px) clamp(32px, 5vw, 80px); display: flex; flex-direction: column; justify-content: center; gap: 18px; border-left: 1px solid var(--hairline); }
     .opera.inversa .cartellino { border-left: 0; border-right: 1px solid var(--hairline); }
-    .cart-n { font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); position: relative; padding-bottom: 16px; }
+    .cart-n { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); position: relative; padding-bottom: 16px; }
     .cart-n::after { content: ''; position: absolute; left: 0; bottom: 0; width: 28px; height: 1px; background: var(--accent); transition: width .6s cubic-bezier(.16,1,.3,1); }
     .opera:hover .cart-n::after { width: 64px; }
     .cart-t { font-weight: 800; text-transform: uppercase; font-size: clamp(32px, 3.8vw, 60px); line-height: .95; letter-spacing: -.03em; }
     .cart-a { font-size: 13px; color: var(--ink); letter-spacing: .02em; line-height: 1.6; }
     .cart-a em { font-style: italic; color: var(--muted); }
     .cart-righe { display: grid; grid-template-columns: 92px 1fr; gap: 10px 16px; margin-top: 10px; padding-top: 20px; border-top: 1px solid var(--hairline); }
-    .cart-righe dt { font-size: 8px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+    .cart-righe dt { font-size: 12px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
     .cart-righe dd { font-size: 12px; line-height: 1.6; color: rgba(255,255,255,.78); }
-    .cart-pitch { align-self: flex-start; font-size: 8px; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(196,180,156,.35); padding: 5px 10px; }
-    .cart-link { margin-top: 14px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); display: flex; gap: 10px; align-items: center; }
+    .cart-pitch { align-self: flex-start; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(196,180,156,.35); padding: 5px 10px; }
+    .cart-link { margin-top: 14px; font-size: 12px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); display: flex; gap: 10px; align-items: center; }
     .cart-link::after { content: '→'; transition: transform .3s; }
     .opera:hover .cart-link::after { transform: translateX(8px); }
 
@@ -275,7 +275,7 @@
     .passi-3d.attivo .passo.corrente > * { opacity: 1; }
     .passi-3d.attivo .passo h3 { font-size: clamp(40px, 5vw, 72px); letter-spacing: -.03em; line-height: .95; margin-bottom: 20px; }
     .passi-3d.attivo .passo p { font-size: 16px; max-width: 420px; }
-    .passi-3d.attivo .passo-num { font-size: 11px; }
+    .passi-3d.attivo .passo-num { font-size: 12px; }
 
     /* ── FOOTER ── */
     footer { background: var(--canvas); border-top: 1px solid var(--hairline); padding: 100px 64px 56px; }
@@ -283,9 +283,9 @@
     .footer-cta em { font-style: normal; color: var(--accent); }
     .footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid var(--hairline); padding-top: 28px; }
     .footer-links { display: flex; flex-direction: column; gap: 10px; }
-    .footer-links a { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--ink); opacity: 0.4; transition: opacity 0.2s; }
+    .footer-links a { font-size: 12px; letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none; color: var(--ink); opacity: 0.4; transition: opacity 0.2s; }
     .footer-links a:hover { opacity: 1; }
-    .footer-copy { font-size: 10px; color: var(--muted); letter-spacing: 0.08em; }
+    .footer-copy { font-size: 12px; color: var(--muted); letter-spacing: 0.05em; }
 
     @media (max-width: 900px) {
       header { padding: 0 24px; }
@@ -311,7 +311,7 @@
     .metodo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 48px; border-top: 1px solid var(--hairline); }
     .passo { padding: 32px 32px 0 0; }
     .passo + .passo { padding-left: 32px; border-left: 1px solid var(--hairline); }
-    .passo-num { font-size: 10px; color: var(--accent); letter-spacing: 0.14em; margin-bottom: 20px; display: block; }
+    .passo-num { font-size: 12px; color: var(--accent); letter-spacing: 0.09em; margin-bottom: 20px; display: block; }
     .passo h3 { font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 12px; }
     .passo p { font-size: 14px; line-height: 1.65; color: var(--muted); }
 
@@ -335,7 +335,7 @@
     .contatti-azioni a {
       display: flex; justify-content: space-between; align-items: center;
       padding: 22px 0; border-bottom: 1px solid var(--hairline);
-      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--ink);
+      font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--ink);
       transition: color .2s, padding .3s;
     }
     .contatti-azioni a:first-child { border-top: 1px solid var(--hairline); }
@@ -367,7 +367,7 @@
       .passo + .passo { border-top: 1px solid var(--hairline); }
     }
   </style>
-  <link rel="stylesheet" href="/anim.css">
+  <link rel="stylesheet" href="/anim.css?v=16">
 </head>
 <body>
 
@@ -377,9 +377,9 @@
     </a>
     <nav>
       <a href="/en/#services">Services</a>
-      <a href="/works.html">Work</a>
+      <a href="/en/work.html">Work</a>
       <a href="/cinema.html">Cinema</a>
-      <a href="#contact">Contact</a>
+      <a href="/en/contact.html">Contact</a>
       <a href="/social-media-aziende.html" hreflang="it" lang="it" title="Italiano">IT</a>
     </nav>
   </header>
@@ -446,7 +446,7 @@
   </section>
 
   <section class="opere" aria-label="Some profiles">
-    <div class="opere-hd"><span>Some profiles</span><i></i><a href="/works.html?filter=social-media">All social work</a></div>
+    <div class="opere-hd"><span>Some profiles</span><i></i><a href="/en/work.html?filter=social-media">All social work</a></div>
 
     <a class="opera" href="/works/ipc-italia.html" data-anim>
       <div class="parete orizz">
@@ -572,7 +572,7 @@
       header.classList.toggle('scrolled', !entries[0].isIntersecting);
     }, { threshold: 0.05 }).observe(hero);
   </script>
-  <script src="/anim.js?v=22" defer></script>
+  <script src="/anim.js?v=23" defer></script>
   <script type="module" src="/fx/passi.js?v=3"></script>
 </body>
 </html>

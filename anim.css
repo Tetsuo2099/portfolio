@@ -155,15 +155,15 @@ body.nav-open .nav-mobile {
   gap: 24px;
 }
 .nav-mobile-footer a {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.09em;
+  color: rgba(255,255,255,.62);
   transition: color 0.2s;
 }
 .nav-mobile-footer a:hover { color: rgba(255,255,255,0.7); }
 
-@media (max-width: 600px) {
+@media (max-width: 860px) {
   .nav-toggle { display: flex; }
   header nav { display: none; }
   body.nav-open { overflow: hidden; }
@@ -211,8 +211,8 @@ body.nav-open .nav-mobile {
 .jd-lightbox-close {
   top: 28px;
   right: 32px;
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 .jd-lightbox-prev,
@@ -230,10 +230,10 @@ body.nav-open .nav-mobile {
   bottom: 28px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 10px;
-  letter-spacing: 0.14em;
+  font-size: 12px;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255,255,255,.62);
 }
 .if img, .id img, .it img, .iq img { cursor: zoom-in; }
 @media (max-width: 600px) {
