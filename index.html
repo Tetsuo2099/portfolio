@@ -401,7 +401,7 @@
       line-height: 0.92; letter-spacing: -0.04em; text-transform: uppercase;
       margin-bottom: 72px;
     }
-    .footer-scrivici { margin: -32px 0 64px; }
+    .footer-az { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin: -32px 0 64px; }
     .footer-cta em { font-style: normal; color: var(--accent); }
     .footer-bottom {
       display: flex; justify-content: space-between; align-items: flex-end;
@@ -794,7 +794,10 @@
     <div class="footer-cta" data-anim="line">
       <span>FACCIAMO<br>BRILLARE <a class="cta-polvere" href="contact.html"><em data-polvere>IL TUO</em></a><br>BRAND.</span>
     </div>
-    <a class="footer-scrivici" href="contact.html">Scrivici</a>
+    <div class="footer-az">
+      <a class="footer-scrivici" href="contact.html">Scrivici</a>
+      <a class="hero-cta-outline" href="contact.html?tipo=call#modulo">Call gratuita di 30 minuti</a>
+    </div>
     <nav class="footer-links footer-servizi" aria-label="Servizi">
       <a href="agenzia-comunicazione-roma.html">Agenzia di comunicazione Roma</a>
       <a href="siti-web-aziende.html">Siti web per aziende</a>
@@ -950,7 +953,7 @@
     })();
   </script>
 
-  <script src="anim.js?v=24" defer></script>
+  <script src="anim.js?v=25" defer></script>
   <script type="module" src="fx/parole.js?v=3"></script>
 </body>
 </html>

@@ -414,9 +414,10 @@
     s.innerHTML =
       '<div><p class="lbl">' + (generale ? T('Contatti', 'Contact') : 'Ti serve qualcosa di simile?') + '</p>' +
       '<h2>' + (generale ? T('Un progetto<br><em>in mente?</em>', 'A project<br><em>in mind?</em>') : 'Un progetto<br>come <em>questo?</em>') + '</h2>' +
-      '<p>' + T('Raccontaci cosa ti serve: ti rispondiamo entro 24 ore lavorative. La prima chiacchierata è gratuita.', 'Tell us what you need: we reply within one working day. The first call is free.') + '</p></div>' +
+      '<p>' + T('Prima chiacchierata gratuita. Poi un preventivo scritto. Rispondiamo entro 24 ore.', 'First call free. Then a written quote. We reply within 24 hours.') + '</p></div>' +
       '<div class="az">' +
       '<a class="wa" href="https://wa.me/390694533770?text=' + encodeURIComponent(generale ? T('Ciao Juri, ti scrivo dal sito per un progetto: ', 'Hi Juri, I\'m writing from your website about a project: ') : 'Ciao Juri, ti scrivo dal sito: vorrei un progetto simile. ') + '" target="_blank" rel="noopener"><span>WhatsApp</span><span>' + T('Scrivici in chat', 'Chat with us') + '</span></a>' +
+      '<a href="' + T('/contact.html', '/en/contact.html') + '?tipo=call#modulo"><span>' + T('Call gratuita', 'Free call') + '</span><span>' + T('30 minuti sul tuo brand', '30 minutes on your brand') + '</span></a>' +
       '<a href="' + CONTATTI.tel + '"><span>' + T('Telefono', 'Phone') + '</span><span>06 9453 3770</span></a>' +
       '<a href="mailto:info@juridabiankov.com?subject=' + encodeURIComponent(generale ? T('Nuovo progetto', 'New project') : 'Un progetto come ' + nomePagina()) + '"><span>Email</span><span>info@juridabiankov.com</span></a>' +
       '</div>';

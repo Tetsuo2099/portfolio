@@ -201,6 +201,14 @@
     .form-note a, .form-ko a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent); }
     .form-note a:hover, .form-ko a:hover { color: var(--accent); }
 
+    .promessa { margin-top: 24px; font-size: 18px; font-weight: 600; line-height: 1.6; }
+    .right, .form-success { scroll-margin-top: 80px; }
+
+    /* ── CALL ── */
+    .spunta { display: flex; align-items: center; gap: 14px; min-height: 44px; cursor: pointer; font-size: 15px; letter-spacing: 0; text-transform: none; line-height: 1.5; color: var(--ink); }
+    .spunta input { -webkit-appearance: auto; appearance: auto; flex-shrink: 0; width: 20px; height: 20px; padding: 0; accent-color: var(--accent); cursor: pointer; }
+    .spunta input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
     /* ── ERRORI ── */
     .errore { font-size: 13px; line-height: 1.5; color: #f0a08c; }
     .errore[hidden], .form-ko[hidden] { display: none; }
@@ -227,12 +235,11 @@
     .success-check { font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); }
     .success-title { font-size: clamp(36px, 4vw, 60px); font-weight: 800; letter-spacing: -0.04em; text-transform: uppercase; line-height: 0.95; }
     .success-sub { font-size: 14px; color: var(--muted); line-height: 1.8; }
-    .success-back {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; letter-spacing: 0.11em; text-transform: uppercase;
-      text-decoration: none; color: var(--ink); opacity: 0.7; margin-top: 8px; transition: opacity 0.2s;
-    }
-    .success-back:hover { opacity: 1; }
+    .success-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 16px; }
+    .success-az a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--hairline); font-size: 15px; text-decoration: none; color: var(--ink); transition: color 0.2s; }
+    .success-az a:first-child { border-top: 1px solid var(--hairline); }
+    .success-az a::after { content: '→'; color: var(--accent); }
+    .success-az a:hover { color: var(--accent); }
 
     @media (max-width: 960px) {
       header { padding: 0 24px; }
@@ -357,9 +364,9 @@
         </h1>
         <p class="left-desc" data-anim data-delay="3">
           Tell us about your project: a brief, an idea<br>
-          or just a hunch.<br>
-          We reply within 24 hours.
+          or just a hunch.
         </p>
+        <p class="promessa" data-anim data-delay="3">First call free.<br>Then a written quote.<br>We reply within 24 hours.</p>
         <div class="rapidi" data-anim data-delay="4">
           <a class="rapido wa" href="https://wa.me/390694533770?text=Hi%20Juri%2C%20I%27m%20writing%20from%20your%20website%20about%20a%20project%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z" fill="currentColor"/></svg>Message us on WhatsApp</a>
           <a class="rapido" href="tel:+390694533770"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Call us <small>+39 06 9453 3770</small></a>
@@ -386,12 +393,13 @@
       </div>
     </div>
 
-    <div class="right">
-      <p class="form-eyebrow" data-anim>Send a message</p>
+    <div class="right" id="modulo">
+      <p class="form-eyebrow" id="formEyebrow" data-anim>Send a message</p>
 
       <form id="contactForm" novalidate>
         <input type="hidden" name="access_key" value="af89e07a-d824-4ae3-a035-663186f90c8c">
         <input type="hidden" name="subject" value="New message from the website (EN) — Juri Dabiankov Studio">
+        <input type="hidden" name="provenienza" value="">
         <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
         <div class="field-row">
           <div class="field" data-anim data-delay="1">
@@ -415,6 +423,8 @@
             <option value="packaging">Packaging &amp; print</option>
             <option value="web">Web design</option>
             <option value="social">Social media</option>
+            <option value="cinema">Film &amp; posters</option>
+            <option value="campagne">Ad campaigns</option>
             <option value="altro">Other</option>
           </select>
           <span class="sel-arrow">↓</span>
@@ -425,6 +435,11 @@
           <textarea id="message" name="message" placeholder="Describe your project…" rows="4" required></textarea>
           <p class="errore" id="message-errore" hidden>Write a few words about the project.</p>
         </div>
+
+        <label class="spunta" data-anim data-delay="4">
+          <input type="checkbox" id="call" name="call" value="30 minutes">
+          <span>I'd like a free 30-minute call about my brand</span>
+        </label>
 
         <div class="form-footer" data-anim data-delay="5">
           <p class="form-note">We reply within 24 hours.<br>We only use your data to reply. <a href="/en/privacy.html">Privacy policy</a></p>
@@ -438,8 +453,12 @@
       <div class="form-success" id="formSuccess" role="status" tabindex="-1">
         <span class="success-check">✓ Sent</span>
         <h2 class="success-title">Message<br>received.</h2>
-        <p class="success-sub">Thanks for writing.<br>We'll reply within 24 hours.</p>
-        <a href="/en/" class="success-back">← Back to home</a>
+        <p class="success-sub" id="successSub">Thanks for writing.<br>We'll reply within 24 hours.</p>
+        <p class="success-label">In the meantime</p>
+        <div class="success-az">
+          <a id="successLavori" href="/en/work.html">See our work</a>
+          <a href="https://wa.me/390694533770?text=Hi%20Juri%2C%20I%20just%20wrote%20from%20your%20website%3A%20" target="_blank" rel="noopener">In a hurry? Message us on WhatsApp</a>
+        </div>
       </div>
     </div>
 
@@ -472,8 +491,62 @@
       var TESTI = {
         invio: 'Sending…', invia: 'Send',
         ko: 'Your message was not sent. Send it from here, the text is ready: ',
-        o: ' or ', mail: 'email', oggetto: 'New project'
+        o: ' or ', mail: 'email', oggetto: 'New project',
+        call: 'Book your free call', callOggetto: 'Call request from the website (EN) — Juri Dabiankov Studio',
+        callMessaggio: 'What would you like to talk about? When suits you?',
+        callInviata: 'Thank you. We will write within 24 hours to set up the call.',
+        callTesto: 'I would like the free 30-minute call.'
       };
+      /* dopo l'invio: i lavori del servizio scelto */
+      var LAVORI = {
+        eventi: ['See our event work', '/en/work.html?filter=eventi'],
+        branding: ['See our branding work', '/en/work.html?filter=brand-identity'],
+        packaging: ['See our packaging work', '/en/work.html?filter=packaging'],
+        web: ['See our websites', '/en/work.html?filter=web-design'],
+        social: ['See our social media work', '/en/work.html?filter=social-media'],
+        cinema: ['See our film work', '/cinema.html'],
+        campagne: ['See our campaigns', '/works/adv-c.html']
+      };
+
+      /* provenienza: la pagina da cui si arriva finisce nel messaggio e, se è di un servizio, lo preseleziona */
+      var SERVIZI = {
+        '/eventi': 'eventi', '/en/events': 'eventi', '/branding': 'branding', '/en/branding': 'branding',
+        '/packaging': 'packaging', '/en/packaging': 'packaging', '/siti-web-aziende': 'web', '/en/websites': 'web',
+        '/social-media-aziende': 'social', '/en/social-media': 'social', '/cinema': 'cinema',
+        '/works/vera': 'cinema', '/works/murder-inc': 'cinema', '/works/massimo-ferrero': 'cinema', '/works/locandine-cinema': 'cinema',
+        '/works/sampdoria': 'campagne', '/works/adv-c': 'campagne'
+      };
+      var FILTRI = {
+        'eventi': 'eventi', 'brand-identity': 'branding', 'logo-identita': 'branding', 'packaging': 'packaging', 'print': 'packaging',
+        'web-design': 'web', 'app-ui': 'web', 'social-media': 'social', 'cinema': 'cinema'
+      };
+      (function () {
+        var da = 'diretto', servizio = '';
+        try {
+          var u = new URL(document.referrer);
+          if (u.host === location.host) {
+            var filtro = u.searchParams.get('filter');
+            if (!FILTRI.hasOwnProperty(filtro)) filtro = '';
+            da = u.pathname + (filtro ? '?filter=' + filtro : '');
+            servizio = SERVIZI[u.pathname.replace(/\.html$/, '')] || FILTRI[filtro] || '';
+          } else { da = u.host; }
+        } catch (err) { /* nessuna pagina precedente */ }
+        form.provenienza.value = da;
+        if (servizio && !form.service.value) { form.service.value = servizio; form.service.classList.add('filled'); }
+      })();
+
+      /* call gratuita: spunta già attiva se si arriva dal pulsante dedicato */
+      var eyebrow = document.getElementById('formEyebrow');
+      var normale = { eyebrow: eyebrow.textContent, oggetto: form.subject.value, messaggio: form.message.placeholder };
+      function aggiornaCall() {
+        var si = form.call.checked;
+        eyebrow.textContent = si ? TESTI.call : normale.eyebrow;
+        form.subject.value = si ? TESTI.callOggetto : normale.oggetto;
+        form.message.placeholder = si ? TESTI.callMessaggio : normale.messaggio;
+      }
+      if (new URLSearchParams(location.search).get('tipo') === 'call') form.call.checked = true;
+      form.call.addEventListener('change', aggiornaCall);
+      aggiornaCall();
       var campi = [].slice.call(form.querySelectorAll('[required]'));
 
       function controlla(el) {
@@ -492,7 +565,7 @@
 
       /* se l'invio non riesce il contatto non si perde: WhatsApp ed email con il testo già scritto */
       function alternativa() {
-        var testo = form.message.value.trim() + '\n\n' + form.fname.value.trim() + ' · ' + form.email.value.trim();
+        var testo = (form.call.checked ? TESTI.callTesto + '\n\n' : '') + form.message.value.trim() + '\n\n' + form.fname.value.trim() + ' · ' + form.email.value.trim();
         ko.textContent = TESTI.ko;
         [['WhatsApp', 'https://wa.me/390694533770?text=' + encodeURIComponent(testo)],
          [TESTI.mail, 'mailto:info@juridabiankov.com?subject=' + encodeURIComponent(TESTI.oggetto) + '&body=' + encodeURIComponent(testo)]
@@ -527,7 +600,13 @@
           .then(function (res) { return res.json(); })
           .then(function (data) {
             if (!data.success) throw new Error(data.message || 'Invio non riuscito');
-            if (typeof window.gtag === 'function') window.gtag('event', 'contatto', { metodo: 'modulo', pagina: location.pathname, servizio: form.service.value || 'n/d' });
+            if (typeof window.gtag === 'function') window.gtag('event', 'contatto', { metodo: 'modulo', pagina: location.pathname, servizio: form.service.value || 'n/d', provenienza: form.provenienza.value, tipo: form.call.checked ? 'call' : 'messaggio' });
+            var lavori = LAVORI[form.service.value];
+            if (lavori) {
+              var link = document.getElementById('successLavori');
+              link.textContent = lavori[0]; link.href = lavori[1];
+            }
+            if (form.call.checked) document.getElementById('successSub').textContent = TESTI.callInviata;
             form.style.display = 'none';
             var ok = document.getElementById('formSuccess');
             ok.classList.add('visible');
@@ -541,7 +620,7 @@
       });
     })();
   </script>
-  <script src="/anim.js?v=24" defer></script>
+  <script src="/anim.js?v=25" defer></script>
   <script type="module" src="/fx/parole.js?v=3"></script>
 </body>
 </html>
