@@ -906,6 +906,8 @@
     const items = document.querySelectorAll('.project-item');
 
     function applyFilter(f) {
+      /* categoria senza lavori (link vecchio o sbagliato): si mostra tutto, mai una pagina vuota */
+      if (![...items].some(i => i.dataset.category === f)) f = 'all';
       filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === f));
       let n = 1;
       items.forEach(item => {
